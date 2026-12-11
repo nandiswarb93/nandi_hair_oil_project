@@ -68,5 +68,2475 @@ Error generating stack: `+o.message+`
 `).forEach(function(s){l=s.indexOf(":"),n=s.substring(0,l).trim().toLowerCase(),r=s.substring(l+1).trim(),!(!n||t[n]&&ev[n])&&(n==="set-cookie"?t[n]?t[n].push(r):t[n]=[r]:t[n]=t[n]?t[n]+", "+r:r)}),t},Vu=Symbol("internals");function lr(e){return e&&String(e).trim().toLowerCase()}function Rl(e){return e===!1||e==null?e:C.isArray(e)?e.map(Rl):String(e)}function nv(e){const t=Object.create(null),n=/([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;let r;for(;r=n.exec(e);)t[r[1]]=r[2];return t}const rv=e=>/^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(e.trim());function cs(e,t,n,r,l){if(C.isFunction(r))return r.call(this,t,n);if(l&&(t=n),!!C.isString(t)){if(C.isString(r))return t.indexOf(r)!==-1;if(C.isRegExp(r))return r.test(t)}}function lv(e){return e.trim().toLowerCase().replace(/([a-z\d])(\w*)/g,(t,n,r)=>n.toUpperCase()+r)}function ov(e,t){const n=C.toCamelCase(" "+t);["get","set","has"].forEach(r=>{Object.defineProperty(e,r+n,{value:function(l,o,s){return this[r].call(this,t,l,o,s)},configurable:!0})})}let ze=class{constructor(t){t&&this.set(t)}set(t,n,r){const l=this;function o(i,a,u){const f=lr(a);if(!f)throw new Error("header name must be a non-empty string");const m=C.findKey(l,f);(!m||l[m]===void 0||u===!0||u===void 0&&l[m]!==!1)&&(l[m||a]=Rl(i))}const s=(i,a)=>C.forEach(i,(u,f)=>o(u,f,a));if(C.isPlainObject(t)||t instanceof this.constructor)s(t,n);else if(C.isString(t)&&(t=t.trim())&&!rv(t))s(tv(t),n);else if(C.isObject(t)&&C.isIterable(t)){let i={},a,u;for(const f of t){if(!C.isArray(f))throw TypeError("Object iterator must return a key-value pair");i[u=f[0]]=(a=i[u])?C.isArray(a)?[...a,f[1]]:[a,f[1]]:f[1]}s(i,n)}else t!=null&&o(n,t,r);return this}get(t,n){if(t=lr(t),t){const r=C.findKey(this,t);if(r){const l=this[r];if(!n)return l;if(n===!0)return nv(l);if(C.isFunction(n))return n.call(this,l,r);if(C.isRegExp(n))return n.exec(l);throw new TypeError("parser must be boolean|regexp|function")}}}has(t,n){if(t=lr(t),t){const r=C.findKey(this,t);return!!(r&&this[r]!==void 0&&(!n||cs(this,this[r],r,n)))}return!1}delete(t,n){const r=this;let l=!1;function o(s){if(s=lr(s),s){const i=C.findKey(r,s);i&&(!n||cs(r,r[i],i,n))&&(delete r[i],l=!0)}}return C.isArray(t)?t.forEach(o):o(t),l}clear(t){const n=Object.keys(this);let r=n.length,l=!1;for(;r--;){const o=n[r];(!t||cs(this,this[o],o,t,!0))&&(delete this[o],l=!0)}return l}normalize(t){const n=this,r={};return C.forEach(this,(l,o)=>{const s=C.findKey(r,o);if(s){n[s]=Rl(l),delete n[o];return}const i=t?lv(o):String(o).trim();i!==o&&delete n[o],n[i]=Rl(l),r[i]=!0}),this}concat(...t){return this.constructor.concat(this,...t)}toJSON(t){const n=Object.create(null);return C.forEach(this,(r,l)=>{r!=null&&r!==!1&&(n[l]=t&&C.isArray(r)?r.join(", "):r)}),n}[Symbol.iterator](){return Object.entries(this.toJSON())[Symbol.iterator]()}toString(){return Object.entries(this.toJSON()).map(([t,n])=>t+": "+n).join(`
 `)}getSetCookie(){return this.get("set-cookie")||[]}get[Symbol.toStringTag](){return"AxiosHeaders"}static from(t){return t instanceof this?t:new this(t)}static concat(t,...n){const r=new this(t);return n.forEach(l=>r.set(l)),r}static accessor(t){const r=(this[Vu]=this[Vu]={accessors:{}}).accessors,l=this.prototype;function o(s){const i=lr(s);r[i]||(ov(l,s),r[i]=!0)}return C.isArray(t)?t.forEach(o):o(t),this}};ze.accessor(["Content-Type","Content-Length","Accept","Accept-Encoding","User-Agent","Authorization"]);C.reduceDescriptors(ze.prototype,({value:e},t)=>{let n=t[0].toUpperCase()+t.slice(1);return{get:()=>e,set(r){this[n]=r}}});C.freezeMethods(ze);function fs(e,t){const n=this||Yr,r=t||n,l=ze.from(r.headers);let o=r.data;return C.forEach(e,function(i){o=i.call(n,o,l.normalize(),t?t.status:void 0)}),l.normalize(),o}function Kd(e){return!!(e&&e.__CANCEL__)}function Yn(e,t,n){z.call(this,e??"canceled",z.ERR_CANCELED,t,n),this.name="CanceledError"}C.inherits(Yn,z,{__CANCEL__:!0});function Xd(e,t,n){const r=n.config.validateStatus;!n.status||!r||r(n.status)?e(n):t(new z("Request failed with status code "+n.status,[z.ERR_BAD_REQUEST,z.ERR_BAD_RESPONSE][Math.floor(n.status/100)-4],n.config,n.request,n))}function sv(e){const t=/^([-+\w]{1,25})(:?\/\/|:)/.exec(e);return t&&t[1]||""}function iv(e,t){e=e||10;const n=new Array(e),r=new Array(e);let l=0,o=0,s;return t=t!==void 0?t:1e3,function(a){const u=Date.now(),f=r[o];s||(s=u),n[l]=a,r[l]=u;let m=o,y=0;for(;m!==l;)y+=n[m++],m=m%e;if(l=(l+1)%e,l===o&&(o=(o+1)%e),u-s<t)return;const E=f&&u-f;return E?Math.round(y*1e3/E):void 0}}function av(e,t){let n=0,r=1e3/t,l,o;const s=(u,f=Date.now())=>{n=f,l=null,o&&(clearTimeout(o),o=null),e(...u)};return[(...u)=>{const f=Date.now(),m=f-n;m>=r?s(u,f):(l=u,o||(o=setTimeout(()=>{o=null,s(l)},r-m)))},()=>l&&s(l)]}const so=(e,t,n=3)=>{let r=0;const l=iv(50,250);return av(o=>{const s=o.loaded,i=o.lengthComputable?o.total:void 0,a=s-r,u=l(a),f=s<=i;r=s;const m={loaded:s,total:i,progress:i?s/i:void 0,bytes:a,rate:u||void 0,estimated:u&&i&&f?(i-s)/u:void 0,event:o,lengthComputable:i!=null,[t?"download":"upload"]:!0};e(m)},n)},Wu=(e,t)=>{const n=e!=null;return[r=>t[0]({lengthComputable:n,total:e,loaded:r}),t[1]]},Qu=e=>(...t)=>C.asap(()=>e(...t)),uv=we.hasStandardBrowserEnv?((e,t)=>n=>(n=new URL(n,we.origin),e.protocol===n.protocol&&e.host===n.host&&(t||e.port===n.port)))(new URL(we.origin),we.navigator&&/(msie|trident)/i.test(we.navigator.userAgent)):()=>!0,cv=we.hasStandardBrowserEnv?{write(e,t,n,r,l,o,s){if(typeof document>"u")return;const i=[`${e}=${encodeURIComponent(t)}`];C.isNumber(n)&&i.push(`expires=${new Date(n).toUTCString()}`),C.isString(r)&&i.push(`path=${r}`),C.isString(l)&&i.push(`domain=${l}`),o===!0&&i.push("secure"),C.isString(s)&&i.push(`SameSite=${s}`),document.cookie=i.join("; ")},read(e){if(typeof document>"u")return null;const t=document.cookie.match(new RegExp("(?:^|; )"+e+"=([^;]*)"));return t?decodeURIComponent(t[1]):null},remove(e){this.write(e,"",Date.now()-864e5,"/")}}:{write(){},read(){return null},remove(){}};function fv(e){return/^([a-z][a-z\d+\-.]*:)?\/\//i.test(e)}function dv(e,t){return t?e.replace(/\/?\/$/,"")+"/"+t.replace(/^\/+/,""):e}function Yd(e,t,n){let r=!fv(t);return e&&(r||n==!1)?dv(e,t):t}const $u=e=>e instanceof ze?{...e}:e;function dn(e,t){t=t||{};const n={};function r(u,f,m,y){return C.isPlainObject(u)&&C.isPlainObject(f)?C.merge.call({caseless:y},u,f):C.isPlainObject(f)?C.merge({},f):C.isArray(f)?f.slice():f}function l(u,f,m,y){if(C.isUndefined(f)){if(!C.isUndefined(u))return r(void 0,u,m,y)}else return r(u,f,m,y)}function o(u,f){if(!C.isUndefined(f))return r(void 0,f)}function s(u,f){if(C.isUndefined(f)){if(!C.isUndefined(u))return r(void 0,u)}else return r(void 0,f)}function i(u,f,m){if(m in t)return r(u,f);if(m in e)return r(void 0,u)}const a={url:o,method:o,data:o,baseURL:s,transformRequest:s,transformResponse:s,paramsSerializer:s,timeout:s,timeoutMessage:s,withCredentials:s,withXSRFToken:s,adapter:s,responseType:s,xsrfCookieName:s,xsrfHeaderName:s,onUploadProgress:s,onDownloadProgress:s,decompress:s,maxContentLength:s,maxBodyLength:s,beforeRedirect:s,transport:s,httpAgent:s,httpsAgent:s,cancelToken:s,socketPath:s,responseEncoding:s,validateStatus:i,headers:(u,f,m)=>l($u(u),$u(f),m,!0)};return C.forEach(Object.keys({...e,...t}),function(f){const m=a[f]||l,y=m(e[f],t[f],f);C.isUndefined(y)&&m!==i||(n[f]=y)}),n}const Jd=e=>{const t=dn({},e);let{data:n,withXSRFToken:r,xsrfHeaderName:l,xsrfCookieName:o,headers:s,auth:i}=t;if(t.headers=s=ze.from(s),t.url=Qd(Yd(t.baseURL,t.url,t.allowAbsoluteUrls),e.params,e.paramsSerializer),i&&s.set("Authorization","Basic "+btoa((i.username||"")+":"+(i.password?unescape(encodeURIComponent(i.password)):""))),C.isFormData(n)){if(we.hasStandardBrowserEnv||we.hasStandardBrowserWebWorkerEnv)s.setContentType(void 0);else if(C.isFunction(n.getHeaders)){const a=n.getHeaders(),u=["content-type","content-length"];Object.entries(a).forEach(([f,m])=>{u.includes(f.toLowerCase())&&s.set(f,m)})}}if(we.hasStandardBrowserEnv&&(r&&C.isFunction(r)&&(r=r(t)),r||r!==!1&&uv(t.url))){const a=l&&o&&cv.read(o);a&&s.set(l,a)}return t},pv=typeof XMLHttpRequest<"u",mv=pv&&function(e){return new Promise(function(n,r){const l=Jd(e);let o=l.data;const s=ze.from(l.headers).normalize();let{responseType:i,onUploadProgress:a,onDownloadProgress:u}=l,f,m,y,E,g;function v(){E&&E(),g&&g(),l.cancelToken&&l.cancelToken.unsubscribe(f),l.signal&&l.signal.removeEventListener("abort",f)}let x=new XMLHttpRequest;x.open(l.method.toUpperCase(),l.url,!0),x.timeout=l.timeout;function p(){if(!x)return;const h=ze.from("getAllResponseHeaders"in x&&x.getAllResponseHeaders()),N={data:!i||i==="text"||i==="json"?x.responseText:x.response,status:x.status,statusText:x.statusText,headers:h,config:e,request:x};Xd(function(k){n(k),v()},function(k){r(k),v()},N),x=null}"onloadend"in x?x.onloadend=p:x.onreadystatechange=function(){!x||x.readyState!==4||x.status===0&&!(x.responseURL&&x.responseURL.indexOf("file:")===0)||setTimeout(p)},x.onabort=function(){x&&(r(new z("Request aborted",z.ECONNABORTED,e,x)),x=null)},x.onerror=function(w){const N=w&&w.message?w.message:"Network Error",P=new z(N,z.ERR_NETWORK,e,x);P.event=w||null,r(P),x=null},x.ontimeout=function(){let w=l.timeout?"timeout of "+l.timeout+"ms exceeded":"timeout exceeded";const N=l.transitional||$d;l.timeoutErrorMessage&&(w=l.timeoutErrorMessage),r(new z(w,N.clarifyTimeoutError?z.ETIMEDOUT:z.ECONNABORTED,e,x)),x=null},o===void 0&&s.setContentType(null),"setRequestHeader"in x&&C.forEach(s.toJSON(),function(w,N){x.setRequestHeader(N,w)}),C.isUndefined(l.withCredentials)||(x.withCredentials=!!l.withCredentials),i&&i!=="json"&&(x.responseType=l.responseType),u&&([y,g]=so(u,!0),x.addEventListener("progress",y)),a&&x.upload&&([m,E]=so(a),x.upload.addEventListener("progress",m),x.upload.addEventListener("loadend",E)),(l.cancelToken||l.signal)&&(f=h=>{x&&(r(!h||h.type?new Yn(null,e,x):h),x.abort(),x=null)},l.cancelToken&&l.cancelToken.subscribe(f),l.signal&&(l.signal.aborted?f():l.signal.addEventListener("abort",f)));const d=sv(l.url);if(d&&we.protocols.indexOf(d)===-1){r(new z("Unsupported protocol "+d+":",z.ERR_BAD_REQUEST,e));return}x.send(o||null)})},hv=(e,t)=>{const{length:n}=e=e?e.filter(Boolean):[];if(t||n){let r=new AbortController,l;const o=function(u){if(!l){l=!0,i();const f=u instanceof Error?u:this.reason;r.abort(f instanceof z?f:new Yn(f instanceof Error?f.message:f))}};let s=t&&setTimeout(()=>{s=null,o(new z(`timeout ${t} of ms exceeded`,z.ETIMEDOUT))},t);const i=()=>{e&&(s&&clearTimeout(s),s=null,e.forEach(u=>{u.unsubscribe?u.unsubscribe(o):u.removeEventListener("abort",o)}),e=null)};e.forEach(u=>u.addEventListener("abort",o));const{signal:a}=r;return a.unsubscribe=()=>C.asap(i),a}},gv=function*(e,t){let n=e.byteLength;if(n<t){yield e;return}let r=0,l;for(;r<n;)l=r+t,yield e.slice(r,l),r=l},yv=async function*(e,t){for await(const n of vv(e))yield*gv(n,t)},vv=async function*(e){if(e[Symbol.asyncIterator]){yield*e;return}const t=e.getReader();try{for(;;){const{done:n,value:r}=await t.read();if(n)break;yield r}}finally{await t.cancel()}},bu=(e,t,n,r)=>{const l=yv(e,t);let o=0,s,i=a=>{s||(s=!0,r&&r(a))};return new ReadableStream({async pull(a){try{const{done:u,value:f}=await l.next();if(u){i(),a.close();return}let m=f.byteLength;if(n){let y=o+=m;n(y)}a.enqueue(new Uint8Array(f))}catch(u){throw i(u),u}},cancel(a){return i(a),l.return()}},{highWaterMark:2})},Ku=64*1024,{isFunction:hl}=C,xv=(({Request:e,Response:t})=>({Request:e,Response:t}))(C.global),{ReadableStream:Xu,TextEncoder:Yu}=C.global,Ju=(e,...t)=>{try{return!!e(...t)}catch{return!1}},wv=e=>{e=C.merge.call({skipUndefined:!0},xv,e);const{fetch:t,Request:n,Response:r}=e,l=t?hl(t):typeof fetch=="function",o=hl(n),s=hl(r);if(!l)return!1;const i=l&&hl(Xu),a=l&&(typeof Yu=="function"?(g=>v=>g.encode(v))(new Yu):async g=>new Uint8Array(await new n(g).arrayBuffer())),u=o&&i&&Ju(()=>{let g=!1;const v=new n(we.origin,{body:new Xu,method:"POST",get duplex(){return g=!0,"half"}}).headers.has("Content-Type");return g&&!v}),f=s&&i&&Ju(()=>C.isReadableStream(new r("").body)),m={stream:f&&(g=>g.body)};l&&["text","arrayBuffer","blob","formData","stream"].forEach(g=>{!m[g]&&(m[g]=(v,x)=>{let p=v&&v[g];if(p)return p.call(v);throw new z(`Response type '${g}' is not supported`,z.ERR_NOT_SUPPORT,x)})});const y=async g=>{if(g==null)return 0;if(C.isBlob(g))return g.size;if(C.isSpecCompliantForm(g))return(await new n(we.origin,{method:"POST",body:g}).arrayBuffer()).byteLength;if(C.isArrayBufferView(g)||C.isArrayBuffer(g))return g.byteLength;if(C.isURLSearchParams(g)&&(g=g+""),C.isString(g))return(await a(g)).byteLength},E=async(g,v)=>{const x=C.toFiniteNumber(g.getContentLength());return x??y(v)};return async g=>{let{url:v,method:x,data:p,signal:d,cancelToken:h,timeout:w,onDownloadProgress:N,onUploadProgress:P,responseType:k,headers:A,withCredentials:R="same-origin",fetchOptions:_}=Jd(g),W=t||fetch;k=k?(k+"").toLowerCase():"text";let le=hv([d,h&&h.toAbortSignal()],w),ue=null;const oe=le&&le.unsubscribe&&(()=>{le.unsubscribe()});let Ge;try{if(P&&u&&x!=="get"&&x!=="head"&&(Ge=await E(A,p))!==0){let B=new n(v,{method:"POST",body:p,duplex:"half"}),F;if(C.isFormData(p)&&(F=B.headers.get("content-type"))&&A.setContentType(F),B.body){const[te,X]=Wu(Ge,so(Qu(P)));p=bu(B.body,Ku,te,X)}}C.isString(R)||(R=R?"include":"omit");const se=o&&"credentials"in n.prototype,ge={..._,signal:le,method:x.toUpperCase(),headers:A.normalize().toJSON(),body:p,duplex:"half",credentials:se?R:void 0};ue=o&&new n(v,ge);let T=await(o?W(ue,_):W(v,ge));const L=f&&(k==="stream"||k==="response");if(f&&(N||L&&oe)){const B={};["status","statusText","headers"].forEach(de=>{B[de]=T[de]});const F=C.toFiniteNumber(T.headers.get("content-length")),[te,X]=N&&Wu(F,so(Qu(N),!0))||[];T=new r(bu(T.body,Ku,te,()=>{X&&X(),oe&&oe()}),B)}k=k||"text";let I=await m[C.findKey(m,k)||"text"](T,g);return!L&&oe&&oe(),await new Promise((B,F)=>{Xd(B,F,{data:I,headers:ze.from(T.headers),status:T.status,statusText:T.statusText,config:g,request:ue})})}catch(se){throw oe&&oe(),se&&se.name==="TypeError"&&/Load failed|fetch/i.test(se.message)?Object.assign(new z("Network Error",z.ERR_NETWORK,g,ue),{cause:se.cause||se}):z.from(se,se&&se.code,g,ue)}}},Sv=new Map,Gd=e=>{let t=e&&e.env||{};const{fetch:n,Request:r,Response:l}=t,o=[r,l,n];let s=o.length,i=s,a,u,f=Sv;for(;i--;)a=o[i],u=f.get(a),u===void 0&&f.set(a,u=i?new Map:wv(t)),f=u;return u};Gd();const ga={http:Dy,xhr:mv,fetch:{get:Gd}};C.forEach(ga,(e,t)=>{if(e){try{Object.defineProperty(e,"name",{value:t})}catch{}Object.defineProperty(e,"adapterName",{value:t})}});const Gu=e=>`- ${e}`,Ev=e=>C.isFunction(e)||e===null||e===!1;function Cv(e,t){e=C.isArray(e)?e:[e];const{length:n}=e;let r,l;const o={};for(let s=0;s<n;s++){r=e[s];let i;if(l=r,!Ev(r)&&(l=ga[(i=String(r)).toLowerCase()],l===void 0))throw new z(`Unknown adapter '${i}'`);if(l&&(C.isFunction(l)||(l=l.get(t))))break;o[i||"#"+s]=l}if(!l){const s=Object.entries(o).map(([a,u])=>`adapter ${a} `+(u===!1?"is not supported by the environment":"is not available in the build"));let i=n?s.length>1?`since :
 `+s.map(Gu).join(`
-`):" "+Gu(s[0]):"as no adapter specified";throw new z("There is no suitable adapter to dispatch the request "+i,"ERR_NOT_SUPPORT")}return l}const qd={getAdapter:Cv,adapters:ga};function ds(e){if(e.cancelToken&&e.cancelToken.throwIfRequested(),e.signal&&e.signal.aborted)throw new Yn(null,e)}function qu(e){return ds(e),e.headers=ze.from(e.headers),e.data=fs.call(e,e.transformRequest),["post","put","patch"].indexOf(e.method)!==-1&&e.headers.setContentType("application/x-www-form-urlencoded",!1),qd.getAdapter(e.adapter||Yr.adapter,e)(e).then(function(r){return ds(e),r.data=fs.call(e,e.transformResponse,r),r.headers=ze.from(r.headers),r},function(r){return Kd(r)||(ds(e),r&&r.response&&(r.response.data=fs.call(e,e.transformResponse,r.response),r.response.headers=ze.from(r.response.headers))),Promise.reject(r)})}const Zd="1.13.2",Uo={};["object","boolean","number","function","string","symbol"].forEach((e,t)=>{Uo[e]=function(r){return typeof r===e||"a"+(t<1?"n ":" ")+e}});const Zu={};Uo.transitional=function(t,n,r){function l(o,s){return"[Axios v"+Zd+"] Transitional option '"+o+"'"+s+(r?". "+r:"")}return(o,s,i)=>{if(t===!1)throw new z(l(s," has been removed"+(n?" in "+n:"")),z.ERR_DEPRECATED);return n&&!Zu[s]&&(Zu[s]=!0,console.warn(l(s," has been deprecated since v"+n+" and will be removed in the near future"))),t?t(o,s,i):!0}};Uo.spelling=function(t){return(n,r)=>(console.warn(`${r} is likely a misspelling of ${t}`),!0)};function Av(e,t,n){if(typeof e!="object")throw new z("options must be an object",z.ERR_BAD_OPTION_VALUE);const r=Object.keys(e);let l=r.length;for(;l-- >0;){const o=r[l],s=t[o];if(s){const i=e[o],a=i===void 0||s(i,o,e);if(a!==!0)throw new z("option "+o+" must be "+a,z.ERR_BAD_OPTION_VALUE);continue}if(n!==!0)throw new z("Unknown option "+o,z.ERR_BAD_OPTION)}}const Ol={assertOptions:Av,validators:Uo},ct=Ol.validators;let on=class{constructor(t){this.defaults=t||{},this.interceptors={request:new Hu,response:new Hu}}async request(t,n){try{return await this._request(t,n)}catch(r){if(r instanceof Error){let l={};Error.captureStackTrace?Error.captureStackTrace(l):l=new Error;const o=l.stack?l.stack.replace(/^.+\n/,""):"";try{r.stack?o&&!String(r.stack).endsWith(o.replace(/^.+\n.+\n/,""))&&(r.stack+=`
-`+o):r.stack=o}catch{}}throw r}}_request(t,n){typeof t=="string"?(n=n||{},n.url=t):n=t||{},n=dn(this.defaults,n);const{transitional:r,paramsSerializer:l,headers:o}=n;r!==void 0&&Ol.assertOptions(r,{silentJSONParsing:ct.transitional(ct.boolean),forcedJSONParsing:ct.transitional(ct.boolean),clarifyTimeoutError:ct.transitional(ct.boolean)},!1),l!=null&&(C.isFunction(l)?n.paramsSerializer={serialize:l}:Ol.assertOptions(l,{encode:ct.function,serialize:ct.function},!0)),n.allowAbsoluteUrls!==void 0||(this.defaults.allowAbsoluteUrls!==void 0?n.allowAbsoluteUrls=this.defaults.allowAbsoluteUrls:n.allowAbsoluteUrls=!0),Ol.assertOptions(n,{baseUrl:ct.spelling("baseURL"),withXsrfToken:ct.spelling("withXSRFToken")},!0),n.method=(n.method||this.defaults.method||"get").toLowerCase();let s=o&&C.merge(o.common,o[n.method]);o&&C.forEach(["delete","get","head","post","put","patch","common"],g=>{delete o[g]}),n.headers=ze.concat(s,o);const i=[];let a=!0;this.interceptors.request.forEach(function(v){typeof v.runWhen=="function"&&v.runWhen(n)===!1||(a=a&&v.synchronous,i.unshift(v.fulfilled,v.rejected))});const u=[];this.interceptors.response.forEach(function(v){u.push(v.fulfilled,v.rejected)});let f,m=0,y;if(!a){const g=[qu.bind(this),void 0];for(g.unshift(...i),g.push(...u),y=g.length,f=Promise.resolve(n);m<y;)f=f.then(g[m++],g[m++]);return f}y=i.length;let E=n;for(;m<y;){const g=i[m++],v=i[m++];try{E=g(E)}catch(x){v.call(this,x);break}}try{f=qu.call(this,E)}catch(g){return Promise.reject(g)}for(m=0,y=u.length;m<y;)f=f.then(u[m++],u[m++]);return f}getUri(t){t=dn(this.defaults,t);const n=Yd(t.baseURL,t.url,t.allowAbsoluteUrls);return Qd(n,t.params,t.paramsSerializer)}};C.forEach(["delete","get","head","options"],function(t){on.prototype[t]=function(n,r){return this.request(dn(r||{},{method:t,url:n,data:(r||{}).data}))}});C.forEach(["post","put","patch"],function(t){function n(r){return function(o,s,i){return this.request(dn(i||{},{method:t,headers:r?{"Content-Type":"multipart/form-data"}:{},url:o,data:s}))}}on.prototype[t]=n(),on.prototype[t+"Form"]=n(!0)});let Nv=class ep{constructor(t){if(typeof t!="function")throw new TypeError("executor must be a function.");let n;this.promise=new Promise(function(o){n=o});const r=this;this.promise.then(l=>{if(!r._listeners)return;let o=r._listeners.length;for(;o-- >0;)r._listeners[o](l);r._listeners=null}),this.promise.then=l=>{let o;const s=new Promise(i=>{r.subscribe(i),o=i}).then(l);return s.cancel=function(){r.unsubscribe(o)},s},t(function(o,s,i){r.reason||(r.reason=new Yn(o,s,i),n(r.reason))})}throwIfRequested(){if(this.reason)throw this.reason}subscribe(t){if(this.reason){t(this.reason);return}this._listeners?this._listeners.push(t):this._listeners=[t]}unsubscribe(t){if(!this._listeners)return;const n=this._listeners.indexOf(t);n!==-1&&this._listeners.splice(n,1)}toAbortSignal(){const t=new AbortController,n=r=>{t.abort(r)};return this.subscribe(n),t.signal.unsubscribe=()=>this.unsubscribe(n),t.signal}static source(){let t;return{token:new ep(function(l){t=l}),cancel:t}}};function kv(e){return function(n){return e.apply(null,n)}}function jv(e){return C.isObject(e)&&e.isAxiosError===!0}const gi={Continue:100,SwitchingProtocols:101,Processing:102,EarlyHints:103,Ok:200,Created:201,Accepted:202,NonAuthoritativeInformation:203,NoContent:204,ResetContent:205,PartialContent:206,MultiStatus:207,AlreadyReported:208,ImUsed:226,MultipleChoices:300,MovedPermanently:301,Found:302,SeeOther:303,NotModified:304,UseProxy:305,Unused:306,TemporaryRedirect:307,PermanentRedirect:308,BadRequest:400,Unauthorized:401,PaymentRequired:402,Forbidden:403,NotFound:404,MethodNotAllowed:405,NotAcceptable:406,ProxyAuthenticationRequired:407,RequestTimeout:408,Conflict:409,Gone:410,LengthRequired:411,PreconditionFailed:412,PayloadTooLarge:413,UriTooLong:414,UnsupportedMediaType:415,RangeNotSatisfiable:416,ExpectationFailed:417,ImATeapot:418,MisdirectedRequest:421,UnprocessableEntity:422,Locked:423,FailedDependency:424,TooEarly:425,UpgradeRequired:426,PreconditionRequired:428,TooManyRequests:429,RequestHeaderFieldsTooLarge:431,UnavailableForLegalReasons:451,InternalServerError:500,NotImplemented:501,BadGateway:502,ServiceUnavailable:503,GatewayTimeout:504,HttpVersionNotSupported:505,VariantAlsoNegotiates:506,InsufficientStorage:507,LoopDetected:508,NotExtended:510,NetworkAuthenticationRequired:511,WebServerIsDown:521,ConnectionTimedOut:522,OriginIsUnreachable:523,TimeoutOccurred:524,SslHandshakeFailed:525,InvalidSslCertificate:526};Object.entries(gi).forEach(([e,t])=>{gi[t]=e});function tp(e){const t=new on(e),n=_d(on.prototype.request,t);return C.extend(n,on.prototype,t,{allOwnKeys:!0}),C.extend(n,t,null,{allOwnKeys:!0}),n.create=function(l){return tp(dn(e,l))},n}const V=tp(Yr);V.Axios=on;V.CanceledError=Yn;V.CancelToken=Nv;V.isCancel=Kd;V.VERSION=Zd;V.toFormData=Io;V.AxiosError=z;V.Cancel=V.CanceledError;V.all=function(t){return Promise.all(t)};V.spread=kv;V.isAxiosError=jv;V.mergeConfig=dn;V.AxiosHeaders=ze;V.formToJSON=e=>bd(C.isHTMLForm(e)?new FormData(e):e);V.getAdapter=qd.getAdapter;V.HttpStatusCode=gi;V.default=V;const{Axios:x0,AxiosError:w0,CanceledError:S0,isCancel:E0,CancelToken:C0,VERSION:A0,all:N0,Cancel:k0,isAxiosError:j0,spread:T0,toFormData:P0,AxiosHeaders:R0,HttpStatusCode:O0,formToJSON:_0,getAdapter:L0,mergeConfig:I0}=V,Pe=S.createContext(),Tv=e=>{const t="₹",r="http://localhost:4000",[l,o]=S.useState(""),[s,i]=S.useState(!1),[a,u]=S.useState({}),[f,m]=S.useState([]),[y,E]=S.useState(localStorage.getItem("token")||""),g=da(),v=async A=>{const R={...a};if(R[A]=(R[A]||0)+1,u(R),y)try{await V.post(r+"/api/cart/add",{itemId:A},{headers:{Authorization:`Bearer ${y}`}})}catch(_){U.error(_.message)}},x=A=>!!a[A],p=()=>{g("/cart")},d=()=>{let A=0;for(const R in a)A+=a[R];return A},h=async(A,R)=>{const _={...a};if(R<=0?delete _[A]:_[A]=R,u(_),y)try{await V.post(r+"/api/cart/update",{itemId:A,quantity:R},{headers:{Authorization:`Bearer ${y}`}})}catch(W){U.error(W.message)}},w=()=>{let A=0;for(const R in a){const _=f.find(W=>W._id===R);_&&(A+=_.price*a[R])}return A},N=async()=>{try{const A=await V.get(r+"/api/product/list");A.data.success&&m(A.data.products.reverse())}catch(A){U.error(A.message)}},P=async A=>{try{const R=await V.post(r+"/api/cart/get",{},{headers:{Authorization:`Bearer ${A}`}});R.data.success&&u(R.data.cartData)}catch(R){U.error(R.message)}};S.useEffect(()=>{N()},[]),S.useEffect(()=>{y&&(localStorage.setItem("token",y),P(y))},[y]);const k={products:f,currency:t,delivery_fee:0,search:l,setSearch:o,showSearch:s,setShowSearch:i,cartItems:a,addToCart:v,isInCart:x,goToCart:p,updateQuantity:h,getCartCount:d,getCartAmount:w,navigate:g,backendUrl:r,setToken:E,token:y,setCartItems:u};return c.jsx(Pe.Provider,{value:k,children:e.children})},st=({text1:e,text2:t})=>c.jsxs("div",{className:"inline-flex gap-2 items-center mb-3",children:[c.jsxs("p",{className:" text-[#D81B60]",children:[e," ",c.jsx("span",{className:"text-gray-700 font-medium  ",children:t})]}),c.jsx("p",{className:"w-8 sm:w-12 h-[1px] sm:h-[2px] bg-gray-700 "})]}),ya=({id:e,image:t,name:n,price:r})=>{const{currency:l,addToCart:o,isInCart:s,goToCart:i}=S.useContext(Pe);return c.jsxs("div",{className:"text-gray-700 cursor-pointer",children:[c.jsxs(lo,{onClick:()=>scrollTo(0,0),to:`/product/${e}`,children:[c.jsx("div",{className:"overflow-hidden",children:c.jsx("img",{className:"w-full h-60 object-cover hover:scale-110 transition ease-in-out",src:t[0],alt:"product images"})}),c.jsx("p",{className:"pt-3 pb-1 text-sm",children:n}),c.jsxs("p",{className:"text-sm font-medium",children:[l,r]})]}),s(e)?c.jsx("button",{onClick:i,className:"bg-black text-white px-8 py-3 text-sm mt-6",children:"Go to Cart"}):c.jsx("button",{onClick:()=>o(e),className:"bg-black text-white px-8 py-3 text-sm mt-6",children:"Add to Cart"})]})},Pv=()=>{const{products:e}=S.useContext(Pe),[t,n]=S.useState([]);return S.useEffect(()=>{n(e.slice(0,10))},[e]),c.jsxs("div",{className:"my-10",children:[c.jsx("div",{className:"text-center py-8 text-3xl",children:c.jsx(st,{text1:"LATEST",text2:"PRODUCTS"})}),c.jsx("div",{className:"grid grid-cols-2 sm:grid-cols-3 gap-4 gap-y-6",children:t.map((r,l)=>c.jsx(ya,{id:r._id,image:r.image,name:r.name,price:r.price},l))})]})},Rv=()=>c.jsx("div",{className:"w-full overflow-hidden bg-pink-50 py-2",children:c.jsxs("div",{className:"whitespace-nowrap flex animate-marquee",children:[c.jsx("span",{className:"mx-8 text-[#D81B60] font-semibold text-lg",children:"🌿 Welcome to AROHI HAIR OIL"}),c.jsx("span",{className:"mx-8 text-[#D81B60] font-semibold text-lg",children:"100% Natural Hair Oil & Shampoo"}),c.jsx("span",{className:"mx-8 text-[#D81B60] font-semibold text-lg",children:"Most PowerFul Natural Ingredients"}),c.jsx("span",{className:"mx-8 text-[#D81B60] font-semibold text-lg",children:"✨ Made in INDIA"})]})});var np={color:void 0,size:void 0,className:void 0,style:void 0,attr:void 0},ec=M.createContext&&M.createContext(np),Ov=["attr","size","title"];function _v(e,t){if(e==null)return{};var n=Lv(e,t),r,l;if(Object.getOwnPropertySymbols){var o=Object.getOwnPropertySymbols(e);for(l=0;l<o.length;l++)r=o[l],!(t.indexOf(r)>=0)&&Object.prototype.propertyIsEnumerable.call(e,r)&&(n[r]=e[r])}return n}function Lv(e,t){if(e==null)return{};var n={};for(var r in e)if(Object.prototype.hasOwnProperty.call(e,r)){if(t.indexOf(r)>=0)continue;n[r]=e[r]}return n}function io(){return io=Object.assign?Object.assign.bind():function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var r in n)Object.prototype.hasOwnProperty.call(n,r)&&(e[r]=n[r])}return e},io.apply(this,arguments)}function tc(e,t){var n=Object.keys(e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(e);t&&(r=r.filter(function(l){return Object.getOwnPropertyDescriptor(e,l).enumerable})),n.push.apply(n,r)}return n}function ao(e){for(var t=1;t<arguments.length;t++){var n=arguments[t]!=null?arguments[t]:{};t%2?tc(Object(n),!0).forEach(function(r){Iv(e,r,n[r])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(n)):tc(Object(n)).forEach(function(r){Object.defineProperty(e,r,Object.getOwnPropertyDescriptor(n,r))})}return e}function Iv(e,t,n){return t=Uv(t),t in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}function Uv(e){var t=zv(e,"string");return typeof t=="symbol"?t:t+""}function zv(e,t){if(typeof e!="object"||!e)return e;var n=e[Symbol.toPrimitive];if(n!==void 0){var r=n.call(e,t);if(typeof r!="object")return r;throw new TypeError("@@toPrimitive must return a primitive value.")}return(t==="string"?String:Number)(e)}function rp(e){return e&&e.map((t,n)=>M.createElement(t.tag,ao({key:n},t.attr),rp(t.child)))}function va(e){return t=>M.createElement(Bv,io({attr:ao({},e.attr)},t),rp(e.child))}function Bv(e){var t=n=>{var{attr:r,size:l,title:o}=e,s=_v(e,Ov),i=l||n.size||"1em",a;return n.className&&(a=n.className),e.className&&(a=(a?a+" ":"")+e.className),M.createElement("svg",io({stroke:"currentColor",fill:"currentColor",strokeWidth:"0"},n.attr,r,s,{className:a,style:ao(ao({color:e.color||n.color},n.style),e.style),height:i,width:i,xmlns:"http://www.w3.org/2000/svg"}),o&&M.createElement("title",null,o),e.children)};return ec!==void 0?M.createElement(ec.Consumer,null,n=>t(n)):t(np)}function Dv(e){return va({attr:{viewBox:"0 0 576 512"},child:[{tag:"path",attr:{d:"M0 432c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V256H0v176zm192-68c0-6.6 5.4-12 12-12h136c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H204c-6.6 0-12-5.4-12-12v-40zm-128 0c0-6.6 5.4-12 12-12h72c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H76c-6.6 0-12-5.4-12-12v-40zM576 80v48H0V80c0-26.5 21.5-48 48-48h480c26.5 0 48 21.5 48 48z"},child:[]}]})(e)}function Fv(e){return va({attr:{viewBox:"0 0 640 512"},child:[{tag:"path",attr:{d:"M624 352h-16V243.9c0-12.7-5.1-24.9-14.1-33.9L494 110.1c-9-9-21.2-14.1-33.9-14.1H416V48c0-26.5-21.5-48-48-48H112C85.5 0 64 21.5 64 48v48H8c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h272c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H40c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h208c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H8c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h208c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H64v128c0 53 43 96 96 96s96-43 96-96h128c0 53 43 96 96 96s96-43 96-96h48c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM160 464c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm320 0c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm80-208H416V144h44.1l99.9 99.9V256z"},child:[]}]})(e)}function Mv(e){return va({attr:{viewBox:"0 0 512 512"},child:[{tag:"path",attr:{d:"M255.545 8c-66.269.119-126.438 26.233-170.86 68.685L48.971 40.971C33.851 25.851 8 36.559 8 57.941V192c0 13.255 10.745 24 24 24h134.059c21.382 0 32.09-25.851 16.971-40.971l-41.75-41.75c30.864-28.899 70.801-44.907 113.23-45.273 92.398-.798 170.283 73.977 169.484 169.442C423.236 348.009 349.816 424 256 424c-41.127 0-79.997-14.678-110.63-41.556-4.743-4.161-11.906-3.908-16.368.553L89.34 422.659c-4.872 4.872-4.631 12.815.482 17.433C133.798 479.813 192.074 504 256 504c136.966 0 247.999-111.033 248-247.998C504.001 119.193 392.354 7.755 255.545 8z"},child:[]}]})(e)}const Hv=()=>c.jsxs("div",{className:"flex flex-col sm:flex-row justify-around gap-12 sm:gap-2 text-center py-20 text-xs sm:text-sm md:text-base text-gray-700",children:[c.jsxs("div",{children:[c.jsx(Dv,{className:"m-auto mb-2 text-xl"}),c.jsx("p",{className:"font-semibold text-[#D81B60]",children:c.jsx("b",{children:"PAYMENT POLICY"})}),c.jsx("p",{className:"text-gray-500",children:"Prepaid only"}),c.jsx("p",{className:"text-gray-500",children:"We accept UPI and online payments"}),c.jsx("p",{className:"text-gray-500",children:"No Cash on Delivery (COD)"}),c.jsxs("p",{className:"text-gray-500",children:[" ",c.jsx("b",{children:"Imp Note"})," : Once an order is placed,",c.jsx("br",{})," it cannot be cancelled under any circumstances."]})]}),c.jsxs("div",{children:[c.jsx(Mv,{className:"m-auto mb-2 text-xl"}),c.jsx("p",{className:"font-semibold text-[#D81B60]",children:c.jsx("b",{children:"RETURN POLICY"})}),c.jsx("p",{className:"text-gray-500",children:"Returns allowed only if the product is damaged"}),c.jsx("p",{className:"text-gray-500",children:"Damage during shipping or expired on arrival"}),c.jsx("p",{className:"text-gray-500",children:"No returns for personal choice"})]}),c.jsxs("div",{children:[c.jsx(Fv,{className:"m-auto mb-2 text-xl"}),c.jsx("p",{className:"font-semibold text-[#D81B60]",children:c.jsx("b",{children:"SHIPPING POLICY"})}),c.jsx("p",{className:"text-gray-500",children:"Delivery within 5–7 business days (All India)"}),c.jsx("p",{className:"text-gray-500",children:"Tracking will be available in the orders section"})]})]}),Vv=()=>c.jsxs("div",{children:[c.jsx(Rv,{}),c.jsx(Pv,{}),c.jsx(Hv,{})]}),Wv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAnCAYAAABnlOo2AAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAL2SURBVHgBxVhLktowEG0b9vHsYDXOCcJ3z5wgcAKSE4Q5wXADyCpLnBMMOUHImgKcE0RZkV3IAYC8dklO4wxYdhnzqlT6S8/drVbLDuVAo9HwKpVKD8Xh8XhsIPd1V+g4jkI+X61WnykHHMqIdrvdB4mJIHEOCuTGWYlVsgxutVpjZJ+QPIvhPKZfr9ed7Xa7IEu4tgM1mSdTh5R2h8NhjNxfr9cOJ9SbSCO0KTH1Sc+1gpXKsOA7ZDNTx6YBsscwDHcvjYeN+VDXBKkv5jxg/IIKIvSDtM3g6+ebzWZgM6/ZbAYgNdRVBSm+TpuTqjI2YkFGIT2SJTB2hMxI0YfkemlzUglh0bemjK9dQOyKLKFVOo03c91h2hwbo24IcgFlBGznm6j20sbbEJJHXFF2qCyDXzTqbrfb2O/3RjITQYpt4g9lg6fXYLAKIxuEpw+Xy2V4kRAfVwycQTU9KgFsk/jw99IuHUkGRrchOy9cJHbaR0XSqppWkPlqyLAXBvs5XQlY3xNO08Pez8gjHxVJSF+Yz4YMUjPL8c6DpEaMJ3c1iTdmIEvm2mQYeo/A1EEu8nfm2Pv0j9CCysN3UfZiQiDhm1aITskZfFMjHZEmlBOYO9VrjGU79o0vZ7armFAKjLsfUX58SKwVAUdeiaofE+KYRnTIQSyxjzofU35MdfwUJNpjCUFakYSiU8biFATuzsU5RYNjcxjzb0MO4cndf4Q48qMSkRSGy/5A9CsqH8oUoLZXbrVa9U1DIhYuC/Kk3VkH+ddCQgj3LvTmm5p+5JUK6YsQaXgsoXvRX8rpSuDEObrnOkuE3NNnQr6p3UJlwE9R9txL91gZSN5nNz9lyfvMvXSPlYST++zEhkAu64uiUELENiR7yrpUL+wZEVKmZvP2Lhr6z0oEaChkQoFpQCgwQ8Cf+v4uCp1Op0finxNsKHQ4JkFhI4//LaD/rDy4rEMUBje66SWZAb9Eon+Mv4BarfaFjx06WHQ1KgGaCP+uiZ/TfwGEUnnMaG3eugAAAABJRU5ErkJggg==",Qv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAYAAACoPemuAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFRSURBVHgB7ZfhTcMwFITPEf/JCBkBNggTUCYAJqAj0A1ggzABZYHEbJANmm4QFgicwUJVlTq8F6Wkkj/p5DaX1Ff7pc0zEJLn+ROHB8ElDXVjra0F1yCBHEkoR0ZdQ8gZ9DSUDfgZlUPJqGDcnvtDJrc8x4hgmq08CoZfbAFZDdz5saXWgfNSauFf115/wX3uygX7xPxYuq0sMC/cir2Z/aM7K8jatleYCH9zVP7tI+da7fqzLf4YTMpsg6l++Vm3GX7+M99ZtOuAX9N/gQLtirlJl9QrQ6QBvzjgTxbsd7IkSc4V/iCx+KXEYFJiMCkxmJQYTEoMJkUbrPFjW5blNuCj67oPKNB24s/U1hiz6TNdY8HHnW+/qqoWClTBOLGbrBg4J+gPEYtfykk2I6lvKqYi2AuEgl1QG/wTfVupur1H0uwf6FuxS+oWx6Pt6z2/APN7VZph5zBWAAAAAElFTkSuQmCC",$v="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAkCAYAAACJ8xqgAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEJwAABCcASbNOjQAAAGASURBVEhLrZa7cYQwFEX5RiRbwpawLoEEhtAVeN2BOzCuxHYFJMzwSWjBJVCCIzLA74KQWRAgBGcG0GOGw9WHERrIsizM8/y9Kw6iJ0lyN03zk9Wh53kfrK2EQbywNgjxAtZWwqiq6pmuP32paUh7RKrjFEXRxXGcgpo31KCu69cgCL5YKU0nBGdJuRBQV6/UZUiv/Z390gchEEnbtn3yfZ+P8xoGu3IoTUmpXGqW/Z1OWNBa5UOxxizhwDRp0zS/uq67W0kXhUBFuioEe6WbQiCSYqIw3qjHzCZFxHSi6HO90FHgRajHSCUcmCallCWldcdJdwnBlnS3EKxJlYQgjuObZVkFxhP1IJWaFBG2bWu0fFj1j5IQXSZZRMdDOqUunzoppy4bGRmQEk5lJFr8njeFe2RgVbhXBhaFKjIgFKrKwEw4lQGaUbVNCnuzQHaXlQEuHG30U9k3K6Xouiz6a1CRAf1MGTDOlAGDlgR/mDaityMyDi2VME3TE36JNe0PEvQ33QXCa5oAAAAASUVORK5CYII=",bv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAnCAYAAACBvSFyAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAN4SURBVHgBzVg7ctpAGF4BRbrQ2TMuopzAiu2CVMFdOucGOCcInMBwAsMJwCeIXaU0dGQGiLiBUpF0KhmGR75PrMhK6LHi4fE/s7MP7e7/7b//a2WIHejq6qq8Wq0qKGV0TTlss+RyuYfBYNAVGcjIMtmyLDOfz7cl8yTqLJfLhm3bjjgkCACwcMpnNIuaSxwAudYBkhMaRAkAwHcfACThgkEd5cNoNDJYpHQ6yjKuecbaVNB5oUFnZ2dtVCUJwEH5iBM+/QH5c9D8PZlMnk5OTsaGYXzG0BuCRnuK8V7S/qnXIa/hl9/H6d+niRhLqlhzL7uuXOPGzU+9DmxWUbodnTvGnCakZcsur+NTIg+RQhCn5bdxokehSVjX3TDJ5SyxD4jQxm6G6WOlbYpDgYCIdc2T9FZpu3uBoDVsJqeINbSu7LdxjbbYB0RID6o6dk+/gqv7ogz19gIhN/DFWVRMLw5AUXpWjyCRbppFpTorOKEpHNBf5WTW6ekpy098C9w1AxuqH0JRRIC4Ds8LU5bYcYcT1gOL12boSGbUl4DO4CqrkEIrbe+sUXQLSBQxtqAQwIPQoEwgJBAq3X1I8TbMMc4w3tIN4zuBUMAwOJ2DseltZBgMbOOkGPGqaWdJlEolk/VisSjSkxYKBWc6nbq7SEILBBnOZrMbBrNQXhlFBOGg2LQegOyl6UcsCOl0KlRAjZwykaQpt4bD4aM2iMvLSzKmZzRFDNESxPrUfuFcKmuSW4/MOwMgpMY3USoRDG3UPAnduBN394rVWJQiSjliWgN5aX0LhOLzLZU5ShPN1q6mJ5PkOzRvQ586API1AOLi4qKtToTYyLxxKLuPcXI1AGkaEsAtqrYCoA7mDXEEAi/qWlV2vSTYC+UQ+Y0yr3MsACScvMbwLrtUgW8eCFV5+HwTRybw2wQ2KrCf1GzMKkvg2ZVwekfpFjMluoei+XweUHYfxGZQJ4fclyBtm8pPv4NSK8hxR/z3D6y74sikKr8via4/QFt+CWmo5IFgJqSA8B7AiB8V8UKkuu1qRDrPdK3Lxy1qPvld5g380O/3nagN/TwDymficGyfY50p/2nUojxwOIBVpZ8/ynUAzC3C+VbyGzBRPun59wXNjvr8OwRREkxwor4lZlb8QYLqHaRTlgktJeTVcXmDAt5h8ivW8YFv0ae4YPgPspPhtg0cN1gAAAAASUVORK5CYII=",Kv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAAAnCAYAAACMo1E1AAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAANlSURBVHgBzVi9ctpAEF6JxiWdx5WVNxAeF3SWu3R2myq8gSnTIbqUdpnOrjKpEspUyLVt0CPIFXShTIYB8i3eE8dxQsKAhm9GoPvb+7R7t7d7Dm2I8/PzYDqdXjmO489mMw9VntacoD5Bfey6buf5+TmiLeAU6eT7fhWTNfF6g6dKxZHgifAx7TiOE9oQzp5I2dDu9XrhJgMyyYGYB2JdWjYbwWQjmO4e2ojwH/f7/VdtjI+/U4y7Rr8A7Z4hNsG4y6JadDKI+UKsqpGK8BeCzCMVBMQ0QLBlkBwJwThvvJNHjDWFJ4SsO3onILIJmS1afGwhgo4hhE3Z14jxzrt8z2K2EPSgwa6mRSZYWyfbXSosa2xnxBgsh+WxXKnizdblTUd55M7OzkKSxS+m3BkxkyBeR1LFlrrJ6l/hH1H5T1UJAV8g6DftAcPhcHR8fPwP832UKh/lb6j/a/ada04WqyKWbLP4iwDyb2X3M6pZ2lNmDWhBLqQSgHnaWrFp6+PIWdmVAQn82AcqCVjnf0g2oLiWSG93+RBXBayDiMrFvXqBaa/MRpejC1UA0V9UIjB3etrAar7Z7krYo/BKJWIymaQnhOUcnm+ItLLIebdLGH7UM9tdOmAcPLlEFWq12imVCIn/FBKz3dUOYuuO2ScqlYqnzZ2Y7exK0k0AXxNQiQAh3ceubEZ2wh2t3KByEagXEF3xsa4cGSqEqWIZBFQCcHQ1aBGiJbbwX+3WW1XBMT+Vg5Y2Z2TrMCcH03KINJKOAb6qSXuEyPdUmfNaW795sMmB3snJyREt1kAdAeAPDgxpx5DA9jtej4QYJ08dW9/UCbP2LPG9RzsmZuYpINbO6p+SQ6eRJb7fGUFbki7zUS45ITjPyA2C/W3XII+XlNNbmtx1G+vGFc746e0GKXx5eXmgguAoG9pp8dWEqpPrDF1u5h3K2rsSIwlOSeLhe5IOPiB5enpKPXu9XvfG4zFfjV3Qm0NfyklVLozXzxgb5hHMvQIDyZYhaGNIHsy+9I7XdobcFYKVPMFwJ49wKw9sCkxQNUxShNRXvH7iPFjPTUXu3K9KVQB35gwGg0j1KXR5qANh1QUEXksE4+lmF1fEazPms7LIjdQ6DW5Mbh/IIphr1jKQZeKDIMewETwYcgydIJ+5/wFYW/TpXDoMoAAAAABJRU5ErkJggg==",Xv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHASURBVHgBtVZLUsJAEO0OaFmuuIHhBIJLyg/ZWIIL8QTGI3gCOQKcQG+gLKwswVLLnXID4AbZiR/S9owEyWQSJxZ5izB00/2mH9M9QcgIevDqYMEZzKiH+81b0ziEjKAnbwQENq98+Hwvo3Pqm8RZkAGyGkkigCUoblRMYzMRScmWgXQChshGBFBXvrtgCGOiqGwhsCTtqySKybbgMpPPiIheb0oQly2ES33pT4U83oveSKaqAGElJcuYn4NEv+g5mebRI8gV5P9IR3JHOfLgnOgLnPzIaCjyR0YQj5dLJmzDykAd3G1eiFVs1s374oo9NvwXQp0CuVhr3oem2PHGvcZASoloPJkVcPy0ukwi86ZFcHWjTJVxJbzRss6V3rCIRleACRIromfPhhmMICs2Axt3jieqObkiQuMrIII3y9WZk4kC8ysgAtLPRC2RlE3MN32mDmBQZdHbej/U6eVuSzUW9bmEbKTuVO2NIZ9KsY733LTQ4md32aSXLqCWYtH3RthzANd/xCdU9FuFDwVsY+2om/QTdBpj/jjn8TVejC+kWFtojzf1+T9ax234sCboHA7BEDJujQ74NaynvoZ9A1WXpcuUkbt/AAAAAElFTkSuQmCC",Yv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHESURBVHgBtVVNTsJQEP6mgmtuIO5cGC0nEE/g74KdeARPIDdQTqBLEwXhBnACiBDjjnIDgiuBvvFRrOnPezhN5EtI6XSmX2b6ffMIGcGXbhmKr0CqTY1BS1pHyAi+OBjpS1H/JvCdXWr1J5I6BxkQdLMiWaKA3MKV1mYiAuuRRaGcEwiRjQhcjt0SqhBCTJQYW4gCX+6XJfXyjpJjCyEcn0h1fOoWsKV6SHe0hEh9AdGvN+xUrs60K4zh6Vd17Czac0HexQFjs5iE38jDJsEhUX52vDEyRh9qdhwTA5/v34KcGv4LzPfUHNws/6ZUF/iCnQeYFSYk0NNhrtLroBuGjPLmyl4R8/ydfnyK7Cwd+J9n1PJicl/ro8imFnLAo+bbrumR80eh6AiQwNoRV1w9PjVCVvBWkZq9cTJs72iuxEdAHH7VFLUTsfwIiIESR8k6omBstt2mvQF/UQKrGsxMZT4v7SSjOWOuaWxpb/S157pGz5G/tEU9GrKMLukf7Q01LUUNGGS9DDur9cWPifyU/8wdQeFHkFreqkaNYR0W0NOHpy/Xen15kfWVsoV9M3zlD5Hzx/T83ocQq42yfQR/2k5uhm9CG7C+Nfr7TwAAAABJRU5ErkJggg==",Jv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAAA2CAYAAABgMA/LAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADLSURBVHgB7dmxDcIwEEbhC2koKTMCZTZDlHQuKTNCVmEDj+GOjMBZSJAGxbJdHPH7JCv9r9jN60SN4+j0c9FzEqwtembv/bXTkSZ5j4TfXBzqKfxJW5aDIEkcahJsmfsQwmMYhnj1znqOgrX4mN/1Mb8JAAAAAAAAAPytTgo00AO/XU8yNdYDXclQLfVAul6qkqFa6oFzL5ka6YF0PQAAAAAAAAA7UNT1ajPYCcu7Xm3GO6GzNJTlTkjXS2VpKMudML/r1Wa0E3663gvhCDx/4CktcwAAAABJRU5ErkJggg==",Gv="/assets/razorpay_logo-DrY6yMWi.png",qv="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFkSURBVHgBpdW/ToNAHAfwO64QR8Zu4ubIn8VRRyd1dJIESBjxCazvAQm+Qd9ANjeY3Tp2NCwMBPD3S0BJS487+k2a3pVfP/lxHEAJJAgCs+s6PY7jjJyRKIr0siwfNU3LGKJt2xbwu+s4Ds3zPCMLEoahUVXVF6XUBc9UoNPL4SCM33zf3xDJIFrX9ScMjd7RGXT4bdv2FczNvu5WpvMJdAcd3zOcFEWxXYKfQO/SNN2xoUgW56E4Z+NiUXwOPYJFcBEUQ8mJeJ6XwtfLXyGl76vVKhVBufAUDvmBjz6HYhgPnliWCxEUo5CZqKq66Tv9/5OibHnobMejC7U+OHQzt8+ZAGrgHE8fLmAGw+u+hLvPFVEU1zRJkieYfgx1vGcLE0WHNRW9iZgMOkQEZ7KoKM6WoCI4XYqOc3iHgvGqNE2jn4NiYLe4ZLRbYFs+4Btkb1mWDpM9oM+y6BBcFnRguMYH1i/jdovSfDk2aAAAAABJRU5ErkJggg==",Zv="/assets/HairOil_photo1-CjibGVLL.jpeg",e0="/assets/Footer_Title_image-CvpJOoWK.png",t0="/assets/Arohi_Title_Header-SvntkR1N.png",Ae={cart_icon:Wv,dropdown_icon:$v,profile_icon:bv,search_icon:Kv,star_dull_icon:Xv,star_icon:Yv,bin_icon:Qv,menu_icon:Jv,razorpay_logo:Gv,cross_icon:qv,HairOil_photo1:Zv,Footer_Title_image:e0,Arohi_Title_Header:t0},n0=()=>{const{products:e,search:t,showSearch:n}=S.useContext(Pe),[r,l]=S.useState(!1),[o,s]=S.useState([]),[i,a]=S.useState([]),[u,f]=S.useState([]),[m,y]=S.useState("relavent"),E=p=>{i.includes(p.target.value)?a(d=>d.filter(h=>h!==p.target.value)):a(d=>[...d,p.target.value])},g=p=>{u.includes(p.target.value)?f(d=>d.filter(h=>h!==p.target.value)):f(d=>[...d,p.target.value])},v=()=>{let p=e.slice();n&&t&&(p=p.filter(d=>d.name.toLowerCase().includes(t.toLowerCase()))),i.length>0&&(p=p.filter(d=>i.includes(d.category))),u.length>0&&(p=p.filter(d=>u.includes(d.subCategory))),s(p)},x=()=>{let p=o.slice();switch(m){case"low-high":s(p.sort((d,h)=>d.price-h.price));break;case"high-low":s(p.sort((d,h)=>h.price-d.price));break;default:v();break}};return S.useEffect(()=>{v()},[i,u,t,n,e]),S.useEffect(()=>{x()},[m]),c.jsxs("div",{className:"flex flex-col sm:flex-row gap-1 sm:gap-10 pt-10 border-t",children:[c.jsxs("div",{className:"min-w-60",children:[c.jsxs("p",{onClick:()=>l(!r),className:"my-2 text-xl flex items-center cursor-pointer gap-2",children:["FILTERS",c.jsx("img",{className:`h-3 sm:hidden ${r?"rotate-90":""}`,src:Ae.dropdown_icon,alt:""})]}),c.jsxs("div",{className:`border border-gray-300 pl-5 py-3 mt-6 ${r?"":"hidden"} sm:block`,children:[c.jsx("p",{className:"mb-3 text-sm font-medium",children:"CATEGORIES"}),c.jsx("div",{className:"flex flex-col gap-2 text-sm font-light text-gray-700",children:c.jsxs("p",{className:"flex gap-2",children:[c.jsx("input",{className:"w-3",type:"checkbox",value:"All",onChange:E})," All"]})})]}),c.jsxs("div",{className:`border border-gray-300 pl-5 py-3 my-5 ${r?"":"hidden"} sm:block`,children:[c.jsx("p",{className:"mb-3 text-sm font-medium",children:"TYPE"}),c.jsxs("div",{className:"flex flex-col gap-2 text-sm font-light text-gray-700",children:[c.jsxs("p",{className:"flex gap-2",children:[c.jsx("input",{className:"w-3",type:"checkbox",value:"HairOil",onChange:g})," HairOil"]}),c.jsxs("p",{className:"flex gap-2",children:[c.jsx("input",{className:"w-3",type:"checkbox",value:"Shampoo",onChange:g})," Shampoo"]})]})]})]}),c.jsxs("div",{className:"flex-1",children:[c.jsxs("div",{className:"flex justify-between text-base sm:text-2xl mb-4",children:[c.jsx(st,{text1:"ALL",text2:"COLLECTIONS"}),c.jsxs("select",{onChange:p=>y(p.target.value),className:"border-2 border-gray-300 text-sm px-2",children:[c.jsx("option",{value:"relavent",children:"Sort by: Relavent"}),c.jsx("option",{value:"low-high",children:"Sort by: Low to High"}),c.jsx("option",{value:"high-low",children:"Sort by: High to Low"})]})]}),c.jsx("div",{className:"grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-6",children:o.map((p,d)=>c.jsx(ya,{name:p.name,id:p._id,price:p.price,image:p.image},d))})]})]})},r0=()=>c.jsxs("div",{children:[c.jsx("div",{className:"text-2xl text-center pt-8 border-t",children:c.jsx(st,{text1:"ABOUT",text2:"US"})}),c.jsxs("div",{className:"my-10 flex flex-col md:flex-row gap-16",children:[c.jsx("img",{className:"w-1/2 md:max-w-[400px]",src:Ae.HairOil_photo1,alt:""}),c.jsxs("div",{className:"flex flex-col justify-center gap-6 md:w-2/4 text-gray-600 text-[20px]",children:[c.jsx("p",{children:"Arohi was born out of a passion for natural care and a desire to provide effective hair solutions using traditional ingredients. Our journey began with a simple idea: to create a hair oil that truly nourishes, strengthens, and revitalizes hair from root to tip."}),c.jsx("p",{children:"Since our inception, we have worked tirelessly to craft a powerful blend of herbs and oils that promote healthy hair growth and scalp care. Each ingredient is carefully selected to ensure quality, purity, and visible results."}),c.jsx("b",{className:"text-gray-800",children:"Our Mission"}),c.jsx("p",{children:"Our mission at Arohi is to help people achieve strong, healthy, and beautiful hair naturally. We are committed to delivering safe, effective, and trustworthy products that bring confidence and satisfaction to our customers."})]})]}),c.jsx("div",{className:"text-xl py-4",children:c.jsx(st,{text1:"OUR ",text2:"PRODUCT BENEFITS"})}),c.jsxs("div",{className:"flex flex-col md:flex-row text-sm mb-20 gap-6 items-start",children:[c.jsxs("div",{className:"border px-10 md:px-16 py-8 flex flex-col gap-5 w-full md:w-1/3 text-[19px]",children:[c.jsx("b",{className:"text-[#D81B60]",children:"Product Benefits :"}),c.jsxs("ol",{className:"text-gray-600 flex flex-col gap-1 list-decimal pl-5",children:[c.jsx("li",{children:"Helps reduce hair fall"}),c.jsx("li",{children:"Promotes healthy hair growth"}),c.jsx("li",{children:"Helps remove dandruff"}),c.jsx("li",{children:"Repairs frizzy and damaged hair"}),c.jsx("li",{children:"Relieves headache and stress"}),c.jsx("li",{children:"Makes hair silky and shiny"})]})]}),c.jsxs("div",{className:"border px-10 md:px-16 py-8 flex flex-col gap-5 w-full md:w-1/3 text-[19px]",children:[c.jsx("b",{className:"text-[#D81B60]",children:"Ingredients :"}),c.jsxs("ol",{className:"text-gray-600 flex flex-col gap-1 list-disc pl-5",children:[c.jsx("li",{children:"Fenugreek"}),c.jsx("li",{children:"Bhringraj"}),c.jsx("li",{children:"Amla"}),c.jsx("li",{children:"Hibiscus"}),c.jsx("li",{children:"Ginger"}),c.jsx("li",{children:"Rosemary"}),c.jsx("li",{children:"Flaxseeds"}),c.jsx("li",{children:"Kalonji"}),c.jsx("li",{children:"Curry Leaves"}),c.jsx("li",{children:"Vitamin E"}),c.jsx("li",{children:"Neem"}),c.jsx("li",{children:"Coconut Oil"}),c.jsx("li",{children:"Castor Oil"}),c.jsx("li",{children:"Tulasi"}),c.jsx("li",{children:"Moringa Leaves"})]})]}),c.jsxs("div",{className:"border px-10 md:px-16 py-8 flex flex-col gap-5 w-full md:w-1/3 text-[19px]",children:[c.jsx("b",{className:"text-[#D81B60]",children:"How to Apply :"}),c.jsxs("ul",{className:"text-gray-600 flex flex-col gap-1 list-decimal pl-5",children:[c.jsx("li",{children:"Wash your hair with Arohi Hair Growth Shampoo and allow it to dry completely."}),c.jsx("li",{children:"Take a small amount of Arohi Hair Oil and apply it directly to the scalp."}),c.jsx("li",{children:"Massage gently for 5 minutes to improve blood circulation."}),c.jsx("li",{children:"Leave the oil on your hair for up to 24 hours."}),c.jsx("li",{children:"Wash again and repeat 2–3 times a week for best results."})]})]})]})]}),l0=()=>c.jsxs("div",{children:[c.jsx("div",{className:"text-center text-2xl pt-10 border-t",children:c.jsx(st,{text1:"CONTACT",text2:"US"})}),c.jsx("div",{className:"my-10 flex flex-col justify-center md:flex-row gap-10 mb-28",children:c.jsxs("div",{className:"flex flex-col justify-center items-start gap-6",children:[c.jsx("p",{className:"font-semibold text-[19px] text-gray-600",children:"Our Store Location : "}),c.jsxs("p",{className:" text-gray-500 text-[19px]",children:["Arohi Enterprises",c.jsx("br",{})," D.No.4-2-70/A, D.B Colony, Hindupur ",c.jsx("br",{})," Sathya Sai(D), Andhra Pradesh - 515201"]}),c.jsxs("p",{className:" text-gray-500 text-[19px]",children:["Phone Number : 7207085598  ",c.jsx("br",{})," Email: arohihairoilsra@gmail.com"]})]})})]}),o0=({category:e,subCategory:t})=>{const{products:n}=S.useContext(Pe),[r,l]=S.useState([]);return S.useEffect(()=>{if(n.length>0){let o=n.slice();o=o.filter(s=>e===s.category),o=o.filter(s=>t===s.subCategory),l(o.slice(0,5))}},[n]),c.jsxs("div",{className:"my-24",children:[c.jsx("div",{className:" text-center text-3xl py-2",children:c.jsx(st,{text1:"RELATED",text2:"PRODUCTS"})}),c.jsx("div",{className:"grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6",children:r.map((o,s)=>c.jsx(ya,{id:o._id,name:o.name,price:o.price,image:o.image},s))})]})},s0=()=>{const{productId:e}=ug(),{products:t,currency:n,addToCart:r,isInCart:l,goToCart:o}=S.useContext(Pe),[s,i]=S.useState(null),[a,u]=S.useState("");return S.useEffect(()=>{const f=t.find(m=>m._id===e);f&&(i(f),u(f.image[0]))},[e,t]),s?c.jsxs("div",{className:"border-t-2 pt-10 transition-opacity ease-in duration-500 opacity-100",children:[c.jsxs("div",{className:"flex gap-12 flex-col sm:flex-row",children:[c.jsxs("div",{className:"flex-1 flex flex-col-reverse gap-3 sm:flex-row",children:[c.jsx("div",{className:"flex sm:flex-col overflow-x-auto sm:overflow-y-scroll sm:w-[18.7%] w-full",children:s.image.map((f,m)=>c.jsx("img",{src:f,onClick:()=>u(f),className:"w-[24%] sm:w-full sm:mb-3 cursor-pointer",alt:""},m))}),c.jsx("div",{className:"w-full sm:w-[80%]",children:c.jsx("img",{className:"w-full h-auto",src:a,alt:""})})]}),c.jsxs("div",{className:"flex-1",children:[c.jsx("h1",{className:"font-medium text-2xl mt-2",children:s.name}),c.jsxs("div",{className:"flex items-center gap-1 mt-2",children:[[...Array(4)].map((f,m)=>c.jsx("img",{src:Ae.star_icon,className:"w-3"},m)),c.jsx("img",{src:Ae.star_dull_icon,className:"w-3"}),c.jsx("p",{className:"pl-2",children:"(122)"})]}),c.jsxs("p",{className:"mt-5 text-3xl font-medium",children:[n,s.price]}),c.jsx("p",{className:"mt-5 text-gray-500 md:w-4/5",children:s.description}),l(s._id)?c.jsx("button",{onClick:o,className:"bg-black text-white px-8 py-3 text-sm mt-6 ",children:"GO TO CART"}):c.jsx("button",{onClick:()=>r(s._id),className:"bg-black text-white px-8 py-3 text-sm mt-6 ",children:"ADD TO CART"}),c.jsx("hr",{className:"mt-8 sm:w-4/5"}),c.jsxs("div",{className:"text-sm text-gray-500 mt-5 flex flex-col gap-1",children:[c.jsx("p",{children:"100% original product made with natural ingredients."}),c.jsx("p",{children:"Easy return or replacement within 2 days if damaged or expired upon delivery."})]})]})]}),c.jsx(o0,{category:s.category,subCategory:s.subCategory})]}):c.jsx("div",{className:"opacity-0"})},lp=()=>{const{currency:e,delivery_fee:t,getCartAmount:n}=S.useContext(Pe);return c.jsxs("div",{className:"w-full",children:[c.jsx("div",{className:"text-2xl",children:c.jsx(st,{text1:"CART",text2:"TOTALS"})}),c.jsxs("div",{className:"flex flex-col gap-2 mt-2 text-sm",children:[c.jsxs("div",{className:"flex justify-between",children:[c.jsx("p",{children:"Subtotal"}),c.jsxs("p",{children:[e," ",n(),".00"]})]}),c.jsx("hr",{}),c.jsxs("div",{className:"flex justify-between",children:[c.jsx("p",{children:"Shipping Fee"}),c.jsxs("p",{children:[e," ",t,".00"]})]}),c.jsx("hr",{}),c.jsxs("div",{className:"flex justify-between",children:[c.jsx("b",{children:"Total"}),c.jsxs("b",{children:[e," ",n()===0?0:n()+t,".00"]})]})]})]})},i0=()=>{const{products:e,currency:t,cartItems:n,updateQuantity:r,navigate:l}=S.useContext(Pe),[o,s]=S.useState([]);return S.useEffect(()=>{if(e.length>0){const i=[];for(const a in n)n[a]>0&&i.push({_id:a,quantity:n[a]});s(i)}},[n,e]),c.jsxs("div",{className:"border-t pt-14",children:[c.jsx("div",{className:"text-2xl mb-3",children:c.jsx(st,{text1:"YOUR",text2:"CART"})}),c.jsx("div",{children:o.map((i,a)=>{const u=e.find(f=>f._id===i._id);return u?c.jsxs("div",{className:"py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4",children:[c.jsxs("div",{className:"flex items-start gap-6",children:[c.jsx("img",{className:"w-16 sm:w-20",src:u.image[0],alt:""}),c.jsxs("div",{children:[c.jsx("p",{className:"text-xs sm:text-lg font-medium",children:u.name}),c.jsx("div",{className:"flex items-center gap-5 mt-2",children:c.jsxs("p",{children:[t,u.price]})})]})]}),c.jsx("input",{onChange:f=>r(i._id,Number(f.target.value)),className:"border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1",type:"number",min:1,value:i.quantity}),c.jsx("img",{onClick:()=>r(i._id,0),className:"w-4 mr-4 sm:w-5 cursor-pointer",src:Ae.bin_icon,alt:""})]},a):null})}),c.jsx("div",{className:"flex justify-end my-20",children:c.jsxs("div",{className:"w-full sm:w-[450px]",children:[c.jsx(lp,{}),c.jsx("div",{className:"w-full text-end",children:c.jsx("button",{onClick:()=>l("/place-order"),className:"bg-black text-white text-sm my-8 px-8 py-3",children:"PROCEED TO CHECKOUT"})})]})})]})},a0=()=>{const[e,t]=S.useState("Login"),{token:n,setToken:r,navigate:l,backendUrl:o}=S.useContext(Pe),[s,i]=S.useState(""),[a,u]=S.useState(""),[f,m]=S.useState(""),y=async E=>{E.preventDefault();try{if(e==="Sign Up"){const g=await V.post(o+"/api/user/register",{name:s,email:f,password:a});g.data.success?(r(g.data.token),localStorage.setItem("token",g.data.token)):U.error(g.data.message)}else{const g=await V.post(o+"/api/user/login",{email:f,password:a});g.data.success?(r(g.data.token),localStorage.setItem("token",g.data.token)):U.error(g.data.message)}}catch(g){console.log(g),U.error(g.message)}};return S.useEffect(()=>{n&&l("/")},[n]),c.jsxs("form",{onSubmit:y,className:"flex flex-col items-center w-[90%] sm:max-w-96 m-auto mt-14 gap-4 text-gray-800",children:[c.jsxs("div",{className:"inline-flex items-center gap-2 mb-2 mt-10",children:[c.jsx("p",{className:"prata-regular text-3xl",children:e}),c.jsx("hr",{className:"border-none h-[1.5px] w-8 bg-gray-800"})]}),e==="Login"?"":c.jsx("input",{onChange:E=>i(E.target.value),value:s,type:"text",className:"w-full px-3 py-2 border border-gray-800",placeholder:"Name",required:!0}),c.jsx("input",{onChange:E=>m(E.target.value),value:f,type:"email",className:"w-full px-3 py-2 border border-gray-800",placeholder:"Email",required:!0}),c.jsx("input",{onChange:E=>u(E.target.value),value:a,type:"password",className:"w-full px-3 py-2 border border-gray-800",placeholder:"Password",required:!0}),c.jsxs("div",{className:"w-full flex justify-between text-sm mt-[-8px]",children:[c.jsx("p",{className:" cursor-pointer text-[18px]",onClick:()=>l("/forgot-password"),children:c.jsx("u",{children:"Forgot your password?"})}),e==="Login"?c.jsx("p",{onClick:()=>t("Sign Up"),className:" cursor-pointer text-[19px]",children:"Create account"}):c.jsx("p",{onClick:()=>t("Login"),className:" cursor-pointer text-[19px]",children:"Login Here"})]}),c.jsx("button",{className:"bg-black text-white font-light px-8 py-2 mt-4",children:e==="Login"?"Sign In":"Sign Up"})]})},u0=()=>{const{navigate:e,backendUrl:t,token:n,cartItems:r,setCartItems:l,getCartAmount:o,delivery_fee:s}=S.useContext(Pe),[i,a]=S.useState({firstName:"",lastName:"",email:"",street:"",city:"",state:"",zipcode:"",country:"",phone:""});S.useEffect(()=>{n||(U.error("Please login to continue"),e("/login"))},[n,e]);const u=y=>{a({...i,[y.target.name]:y.target.value})},f=y=>{if(!window.Razorpay){U.error("Razorpay SDK not loaded");return}const E={key:"rzp_test_RwdFo1xcq2xz6C",amount:y.amount,currency:y.currency,name:"Order Payment",description:"Order Payment",order_id:y.id,handler:async v=>{try{const{data:x}=await V.post(t+"/api/order/verifyRazorpay",v,{headers:{Authorization:`Bearer ${n}`}});x.success&&(l({}),e("/orders"))}catch{U.error("Payment verification failed")}}};new window.Razorpay(E).open()},m=async y=>{if(y.preventDefault(),!n){U.error("Please login again"),e("/login");return}try{let E=[];for(const x in r)r[x]>0&&E.push({productId:x,quantity:r[x]});if(E.length===0){U.error("Your cart is empty");return}const g={address:i,items:E,amount:o()+s},v=await V.post(t+"/api/order/razorpay",g,{headers:{Authorization:`Bearer ${n}`}});v.data.success?f(v.data.order):U.error(v.data.message)}catch{U.error("Order placement failed")}};return c.jsxs("form",{onSubmit:m,className:"flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-t",children:[c.jsxs("div",{className:"flex flex-col gap-4 w-full sm:max-w-[480px]",children:[c.jsx("div",{className:"text-xl sm:text-2xl my-3",children:c.jsx(st,{text1:"DELIVERY",text2:"INFORMATION"})}),c.jsxs("div",{className:"flex gap-3",children:[c.jsx("input",{required:!0,name:"firstName",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"First name"}),c.jsx("input",{required:!0,name:"lastName",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"Last name"})]}),c.jsx("input",{required:!0,name:"email",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"Email address"}),c.jsx("input",{required:!0,name:"street",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"Street"}),c.jsxs("div",{className:"flex gap-3",children:[c.jsx("input",{required:!0,name:"city",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"City"}),c.jsx("input",{name:"state",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"State"})]}),c.jsxs("div",{className:"flex gap-3",children:[c.jsx("input",{required:!0,name:"zipcode",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"pincode"}),c.jsx("input",{required:!0,name:"country",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"Country"})]}),c.jsx("input",{required:!0,name:"phone",onChange:u,className:"border rounded py-1.5 px-3.5 w-full",placeholder:"Phone"})]}),c.jsxs("div",{className:"mt-8",children:[c.jsx("div",{className:"mt-8 min-w-80",children:c.jsx(lp,{})}),c.jsxs("div",{className:"mt-12",children:[c.jsx(st,{text1:"PAYMENT",text2:"METHOD"}),c.jsxs("div",{className:"flex items-center gap-3 border p-3 mt-4",children:[c.jsx("img",{className:"h-6",src:Ae.razorpay_logo,alt:"Razorpay"}),c.jsx("p",{className:"text-sm font-medium",children:"Secure Razorpay Payment"})]}),c.jsx("div",{className:"w-full text-end mt-8",children:c.jsx("button",{type:"submit",className:"bg-black text-white px-16 py-3 text-sm",children:"PLACE ORDER"})})]})]})]})},c0=()=>{const{backendUrl:e,token:t,currency:n}=S.useContext(Pe),[r,l]=S.useState([]),[o,s]=S.useState(!1),i=async()=>{try{if(!t)return;s(!0);const a=await V.post(`${e}/api/order/userorders`,{},{headers:{Authorization:`Bearer ${t}`}});if(a.data.success){let u=[];a.data.orders.forEach(f=>{f.items.forEach(m=>{u.push({...m,status:f.status,payment:f.payment,paymentMethod:f.paymentMethod,createdAt:f.createdAt})})}),l(u.reverse())}else l([])}catch(a){console.error("Error loading orders:",a),l([])}finally{s(!1)}};return S.useEffect(()=>{i()},[t]),c.jsxs("div",{className:"border-t pt-16",children:[c.jsx("div",{className:"text-2xl",children:c.jsx(st,{text1:"MY",text2:"ORDERS"})}),o&&c.jsx("p",{className:"text-center text-gray-500 mt-6",children:"Loading orders..."}),!o&&r.length===0&&c.jsx("p",{className:"text-center text-gray-500 mt-6",children:"You have no orders yet."}),c.jsx("div",{children:r.map((a,u)=>c.jsxs("div",{className:"py-4 border-t border-b text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4",children:[c.jsxs("div",{className:"flex items-start gap-6 text-sm",children:[a.image&&c.jsx("img",{className:"w-16 sm:w-20",src:a.image[0],alt:a.name}),c.jsxs("div",{children:[c.jsx("p",{className:"sm:text-base font-medium",children:a.name}),c.jsxs("div",{className:"flex items-center gap-3 mt-1 text-base text-gray-700",children:[c.jsxs("p",{children:[n,a.price]}),c.jsxs("p",{children:["Quantity: ",a.quantity]})]}),c.jsxs("p",{className:"mt-1",children:["Date:"," ",c.jsx("span",{className:"text-gray-400",children:new Date(a.createdAt).toLocaleDateString("en-IN")})]}),c.jsxs("p",{className:"mt-1",children:["Payment:"," ",c.jsx("span",{className:"text-gray-400",children:a.paymentMethod})]})]})]}),c.jsxs("div",{className:"md:w-1/2 flex justify-between",children:[c.jsxs("div",{className:"flex items-center gap-2",children:[c.jsx("p",{className:"min-w-2 h-2 rounded-full bg-green-500"}),c.jsx("p",{className:"text-sm md:text-base",children:a.status})]}),c.jsx("button",{onClick:i,className:"border px-4 py-2 text-sm font-medium rounded-sm",children:"Refresh"})]})]},u))})]})},f0=()=>{const[e,t]=S.useState(!1),{setShowSearch:n,getCartCount:r,navigate:l,token:o,setToken:s,setCartItems:i}=S.useContext(Pe),a=()=>{l("/login"),localStorage.removeItem("token"),s(""),i({})},u="flex flex-col text-[#D81B60] items-center gap-1 text-[20px]",f="w-2/4 border-none h-[1.5px] bg-[#D81B60] hidden";return c.jsxs("div",{className:"flex items-center justify-between py-17 font-medium",children:[c.jsx(lo,{to:"/",children:c.jsx("img",{src:Ae.Arohi_Title_Header,className:"w-40",alt:""})}),c.jsxs("ul",{className:"hidden sm:flex gap-5 text-sm text-gray-700",children:[c.jsxs(et,{to:"/",className:u,children:[c.jsx("p",{children:"HOME"}),c.jsx("hr",{className:f})]}),c.jsxs(et,{to:"/collection",className:u,children:[c.jsx("p",{children:"COLLECTION"}),c.jsx("hr",{className:f})]}),c.jsxs(et,{to:"/about",className:u,children:[c.jsx("p",{children:"ABOUT"}),c.jsx("hr",{className:f})]}),c.jsxs(et,{to:"/contact",className:u,children:[c.jsx("p",{children:"CONTACT"}),c.jsx("hr",{className:f})]})]}),c.jsxs("div",{className:"flex items-center gap-6",children:[c.jsx("img",{onClick:()=>{n(!0),l("/collection")},src:Ae.search_icon,className:"w-5 cursor-pointer",alt:""}),c.jsxs("div",{className:"group relative",children:[c.jsx("img",{onClick:()=>o?null:l("/login"),className:"w-5 cursor-pointer",src:Ae.profile_icon,alt:""}),o&&c.jsx("div",{className:"group-hover:block hidden absolute dropdown-menu right-0 pt-4",children:c.jsxs("div",{className:"flex flex-col gap-2 w-36 py-3 px-5  bg-slate-100 text-gray-500 rounded",children:[c.jsx("p",{onClick:()=>l("/orders"),className:"cursor-pointer hover:text-black",children:"Orders"}),c.jsx("p",{onClick:a,className:"cursor-pointer hover:text-black",children:"Logout"})]})})]}),c.jsxs(lo,{to:"/cart",className:"relative",children:[c.jsx("img",{src:Ae.cart_icon,className:"w-5 min-w-5",alt:""}),c.jsx("p",{className:"absolute right-[-5px] bottom-[-5px] w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[8px]",children:r()})]}),c.jsx("img",{onClick:()=>t(!0),src:Ae.menu_icon,className:"w-5 cursor-pointer sm:hidden",alt:""})]}),c.jsx("div",{className:`absolute top-0 right-0 bottom-0 overflow-hidden bg-white transition-all ${e?"w-full":"w-0"}`,children:c.jsxs("div",{className:"flex flex-col text-gray-600",children:[c.jsxs("div",{onClick:()=>t(!1),className:"flex items-center gap-4 p-3 cursor-pointer",children:[c.jsx("img",{className:"h-4 rotate-180",src:Ae.dropdown_icon,alt:""}),c.jsx("p",{children:"Back"})]}),c.jsx(et,{onClick:()=>t(!1),className:"py-2 pl-6 border",to:"/",children:"HOME"}),c.jsx(et,{onClick:()=>t(!1),className:"py-2 pl-6 border",to:"/collection",children:"COLLECTION"}),c.jsx(et,{onClick:()=>t(!1),className:"py-2 pl-6 border",to:"/about",children:"ABOUT"}),c.jsx(et,{onClick:()=>t(!1),className:"py-2 pl-6 border",to:"/contact",children:"CONTACT"})]})})]})},d0=()=>{const[e,t]=S.useState(!1);return c.jsxs("div",{children:[c.jsxs("div",{className:"flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10 mt-40 text-sm",children:[c.jsxs("div",{children:[c.jsx("img",{src:Ae.Footer_Title_image,className:"mb-5 w-32",alt:"Footer Title"}),c.jsx("p",{className:"w-full md:w-2/3 text-gray-600 text-[19px]",children:"An Oil is Beneficial for All Hair Types"}),c.jsx("p",{className:"w-full md:w-2/3 text-gray-600 text-[19px]",children:"Included 16 Natural Herbs"}),c.jsx("p",{className:"w-full md:w-2/3 text-gray-600 text-[19px]",children:"Natural Ayurvedic Hair Growth Oil"})]}),c.jsxs("div",{children:[c.jsxs("p",{className:"text-xl font-medium mb-5 text-[#D81B60] text-[22px]",children:["AROHI"," "]}),c.jsxs("ul",{className:"flex flex-col gap-1 text-gray-600",children:[c.jsx("li",{children:c.jsx(et,{onClick:()=>t(!1),to:"/",children:"HOME"})}),c.jsx("li",{children:c.jsx(et,{onClick:()=>t(!1),to:"/about",children:"ABOUT US"})}),c.jsx("li",{children:c.jsx(et,{onClick:()=>t(!1),to:"/contact",children:"CONTACT"})})]})]}),c.jsxs("div",{children:[c.jsx("p",{className:"text-xl font-medium mb-5 text-[#D81B60] text-[20px]",children:"GET IN TOUCH"}),c.jsxs("ul",{className:"flex flex-col gap-1 text-gray-600",children:[c.jsxs("li",{children:[" ","Chat with us :   ",c.jsx("a",{href:"https://wa.me/917207085598?text=Welcome%20to%20Arohi%20Hair%20Oil!%20How%20can%20I%20help%20you%3F",target:"_blank",rel:"noopener noreferrer",className:"hover:underline",children:"+91 7207085598"})]}),c.jsxs("li",{children:[" ","Email :   ",c.jsx("a",{href:"mailto:arohihairoilsra@gmail.com?subject=Inquiry%20from%20Arohi%20Website&body=Hello%20Arohi%20Team,%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20your%20products.%0D%0A%0D%0AThank%20you.",target:"_blank",rel:"noopener noreferrer",className:"hover:underline",children:"arohihairoilsra@gmail.com"})]})]})]})]}),c.jsxs("div",{children:[c.jsx("hr",{}),c.jsxs("p",{className:"py-5 text-lg text-center text-[20px]",children:["Copyright 2026@",c.jsx("b",{className:"text-[#D81B60]",children:" AROHI HAIR OIL"})," - All Right Reserved."]})]})]})},p0=()=>{const{search:e,setSearch:t,showSearch:n,setShowSearch:r}=S.useContext(Pe),[l,o]=S.useState(!1),s=hn();return S.useEffect(()=>{s.pathname.includes("collection")?o(!0):o(!1)},[s]),n&&l?c.jsxs("div",{className:"border-t border-b bg-gray-50 text-center",children:[c.jsxs("div",{className:"inline-flex items-center justify-center border border-gray-400 px-5 py-2 my-5 mx-3 rounded-full w-3/4 sm:w-1/2",children:[c.jsx("input",{value:e,onChange:i=>t(i.target.value),className:"flex-1 outline-none bg-inherit text-sm",type:"text",placeholder:"Search"}),c.jsx("img",{className:"w-4",src:Ae.search_icon,alt:""})]}),c.jsx("img",{onClick:()=>r(!1),className:"inline w-3 cursor-pointer",src:Ae.cross_icon,alt:""})]}):null},m0=()=>{const{navigate:e,token:t,setCartItems:n,backendUrl:r}=S.useContext(Pe),[l]=Fg(),o=l.get("success"),s=l.get("orderId"),i=async()=>{try{if(!t)return null;(await V.post(r+"/api/order/verifyStripe",{success:o,orderId:s},{headers:{token:t}})).data.success?(n({}),e("/orders")):e("/cart")}catch(a){console.log(a),U.error(a.message)}};return S.useEffect(()=>{i()},[t]),c.jsx("div",{})},h0=()=>{const{backendUrl:e,navigate:t}=S.useContext(Pe),[n,r]=S.useState(""),[l,o]=S.useState(""),[s,i]=S.useState(""),a=async u=>{var f,m;if(u.preventDefault(),l!==s){U.error("Passwords do not match");return}try{const y=await V.post(e+"/api/user/forgot-password",{email:n,password:l,confirmPassword:s});y.data.success?(U.success("Password updated successfully"),t("/login")):U.error(y.data.message)}catch(y){console.log(y),U.error(((m=(f=y.response)==null?void 0:f.data)==null?void 0:m.message)||y.message)}};return c.jsxs("form",{onSubmit:a,className:"flex flex-col items-center w-[90%] sm:max-w-96 m-auto mt-14 gap-4 text-gray-800",children:[c.jsxs("div",{className:"inline-flex items-center gap-2 mb-2 mt-10",children:[c.jsx("p",{className:"prata-regular text-3xl",children:"Forgot Password"}),c.jsx("hr",{className:"border-none h-[1.5px] w-8 bg-gray-800"})]}),c.jsx("input",{onChange:u=>r(u.target.value),value:n,type:"email",className:"w-full px-3 py-2 border border-gray-800",placeholder:"Enter your email",required:!0}),c.jsx("input",{onChange:u=>o(u.target.value),value:l,type:"password",className:"w-full px-3 py-2 border border-gray-800",placeholder:"Enter new password",required:!0}),c.jsx("input",{onChange:u=>i(u.target.value),value:s,type:"password",className:"w-full px-3 py-2 border border-gray-800",placeholder:"Confirm new password",required:!0}),c.jsx("div",{className:"w-full flex justify-between text-sm mt-[-8px]",children:c.jsx("p",{className:" cursor-pointer text-[19px]",onClick:()=>t("/login"),children:"Login"})}),c.jsx("button",{className:"bg-black text-white font-light px-8 py-2 mt-4",children:"Reset Password"})]})},g0=()=>c.jsxs("div",{className:"px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]",children:[c.jsx(qg,{}),c.jsx(f0,{}),c.jsx(p0,{}),c.jsxs(Ng,{children:[c.jsx(Qe,{path:"/",element:c.jsx(Vv,{})}),c.jsx(Qe,{path:"/collection",element:c.jsx(n0,{})}),c.jsx(Qe,{path:"/about",element:c.jsx(r0,{})}),c.jsx(Qe,{path:"/contact",element:c.jsx(l0,{})}),c.jsx(Qe,{path:"/product/:productId",element:c.jsx(s0,{})}),c.jsx(Qe,{path:"/cart",element:c.jsx(i0,{})}),c.jsx(Qe,{path:"/login",element:c.jsx(a0,{})}),c.jsx(Qe,{path:"/place-order",element:c.jsx(u0,{})}),c.jsx(Qe,{path:"/orders",element:c.jsx(c0,{})}),c.jsx(Qe,{path:"/verify",element:c.jsx(m0,{})}),c.jsx(Qe,{path:"/forgot-password",element:c.jsx(h0,{})})]}),c.jsx(d0,{})]});ps.createRoot(document.getElementById("root")).render(c.jsx(Ig,{children:c.jsx(Tv,{children:c.jsx(g0,{})})}));
+`):" "+Gu(s[0]):"as no adapter specified";throw new z("There is no suitable adapter to dispatch the request "+i,"ERR_NOT_SUPPORT")}return l}const qd={getAdapter:Cv,adapters:ga};function ds(e){if(e.cancelToken&&e.cancelToken.throwIfRequested(),e.signal&&e.signal.aborted)throw new Yn(null,e)}function qu(e){return ds(e),e.headers=ze.from(e.headers),e.data=fs.call(e,e.transformRequest),["post","put","patch"].indexOf(e.method)!==-1&&e.headers.setContentType("application/x-www-form-urlencoded",!1),qd.getAdapter(e.adapter||Yr.adapter,e)(e).then(function(r){return ds(e),r.data=fs.call(e,e.transformResponse,r),r.headers=ze.from(r.headers),r},function(r){return Kd(r)||(ds(e),r&&r.response&&(r.response.data=fs.call(e,e.transformResponse,r.response),r.response.headers=ze.from(r.response.headers))),Promise.reject(r)})}const Zd="1.13.2",Uo={};["object","boolean","number","function","string","symbol"].forEach((e,t)=>{Uo[e]=function(r){return typeof r===e||"a"+(t<1?"n ":" ")+e}});const Zu={};Uo.transitional=function(t,n,r){function l(o,s){return"[Axios v"+Zd+"] Transitional option '"+o+"'"+s+(r?". "+r:"")}return(o,s,i)=>{if(t===!1)throw new z(l(s," has been removed"+(n?" in "+n:"")),z.ERR_DEPRECATED);return n&&!Zu[s]&&(Zu[s]=!0,console.warn(l(s," has been deprecated since v"+n+" and will be removed in the near future"))),t?t(o,s,i):!0}};Uo.spelling=function(t){return(n,r)=>(console.warn(`${r} is likely a misspelling of ${t}`),!0)};function Av(e,t,n){if(typeof e!="object")throw new z("options must be an object",z.ERR_BAD_OPTION_VALUE);const r=Object.keys(e);let l=r.length;for(;l-- >0;){const o=r[l],s=t[o];if(s){const i=e[o],a=i===void 0||s(i,o,e);if(a!==!0)throw new z("option "+o+" must be "+a,z.ERR_BAD_OPTION_VALUE);continue}if(n!==!0)throw new z("Unknown option "+o,z.ERR_BAD_OPTION)}}const Ol={assertOptions:Av,validators:Uo},ct=Ol.validators;let on = class {
+  constructor(t) {
+    ((this.defaults = t || {}),
+      (this.interceptors = { request: new Hu(), response: new Hu() }));
+  }
+  async request(t, n) {
+    try {
+      return await this._request(t, n);
+    } catch (r) {
+      if (r instanceof Error) {
+        let l = {};
+        Error.captureStackTrace
+          ? Error.captureStackTrace(l)
+          : (l = new Error());
+        const o = l.stack ? l.stack.replace(/^.+\n/, "") : "";
+        try {
+          r.stack
+            ? o &&
+              !String(r.stack).endsWith(o.replace(/^.+\n.+\n/, "")) &&
+              (r.stack +=
+                `
+` + o)
+            : (r.stack = o);
+        } catch {}
+      }
+      throw r;
+    }
+  }
+  _request(t, n) {
+    (typeof t == "string" ? ((n = n || {}), (n.url = t)) : (n = t || {}),
+      (n = dn(this.defaults, n)));
+    const { transitional: r, paramsSerializer: l, headers: o } = n;
+    (r !== void 0 &&
+      Ol.assertOptions(
+        r,
+        {
+          silentJSONParsing: ct.transitional(ct.boolean),
+          forcedJSONParsing: ct.transitional(ct.boolean),
+          clarifyTimeoutError: ct.transitional(ct.boolean),
+        },
+        !1,
+      ),
+      l != null &&
+        (C.isFunction(l)
+          ? (n.paramsSerializer = { serialize: l })
+          : Ol.assertOptions(
+              l,
+              { encode: ct.function, serialize: ct.function },
+              !0,
+            )),
+      n.allowAbsoluteUrls !== void 0 ||
+        (this.defaults.allowAbsoluteUrls !== void 0
+          ? (n.allowAbsoluteUrls = this.defaults.allowAbsoluteUrls)
+          : (n.allowAbsoluteUrls = !0)),
+      Ol.assertOptions(
+        n,
+        {
+          baseUrl: ct.spelling("baseURL"),
+          withXsrfToken: ct.spelling("withXSRFToken"),
+        },
+        !0,
+      ),
+      (n.method = (n.method || this.defaults.method || "get").toLowerCase()));
+    let s = o && C.merge(o.common, o[n.method]);
+    (o &&
+      C.forEach(
+        ["delete", "get", "head", "post", "put", "patch", "common"],
+        (g) => {
+          delete o[g];
+        },
+      ),
+      (n.headers = ze.concat(s, o)));
+    const i = [];
+    let a = !0;
+    this.interceptors.request.forEach(function (v) {
+      (typeof v.runWhen == "function" && v.runWhen(n) === !1) ||
+        ((a = a && v.synchronous), i.unshift(v.fulfilled, v.rejected));
+    });
+    const u = [];
+    this.interceptors.response.forEach(function (v) {
+      u.push(v.fulfilled, v.rejected);
+    });
+    let f,
+      m = 0,
+      y;
+    if (!a) {
+      const g = [qu.bind(this), void 0];
+      for (
+        g.unshift(...i), g.push(...u), y = g.length, f = Promise.resolve(n);
+        m < y;
+      )
+        f = f.then(g[m++], g[m++]);
+      return f;
+    }
+    y = i.length;
+    let E = n;
+    for (; m < y; ) {
+      const g = i[m++],
+        v = i[m++];
+      try {
+        E = g(E);
+      } catch (x) {
+        v.call(this, x);
+        break;
+      }
+    }
+    try {
+      f = qu.call(this, E);
+    } catch (g) {
+      return Promise.reject(g);
+    }
+    for (m = 0, y = u.length; m < y; ) f = f.then(u[m++], u[m++]);
+    return f;
+  }
+  getUri(t) {
+    t = dn(this.defaults, t);
+    const n = Yd(t.baseURL, t.url, t.allowAbsoluteUrls);
+    return Qd(n, t.params, t.paramsSerializer);
+  }
+};
+C.forEach(["delete", "get", "head", "options"], function (t) {
+  on.prototype[t] = function (n, r) {
+    return this.request(
+      dn(r || {}, { method: t, url: n, data: (r || {}).data }),
+    );
+  };
+});
+C.forEach(["post", "put", "patch"], function (t) {
+  function n(r) {
+    return function (o, s, i) {
+      return this.request(
+        dn(i || {}, {
+          method: t,
+          headers: r ? { "Content-Type": "multipart/form-data" } : {},
+          url: o,
+          data: s,
+        }),
+      );
+    };
+  }
+  ((on.prototype[t] = n()), (on.prototype[t + "Form"] = n(!0)));
+});
+let Nv = class ep {
+  constructor(t) {
+    if (typeof t != "function")
+      throw new TypeError("executor must be a function.");
+    let n;
+    this.promise = new Promise(function (o) {
+      n = o;
+    });
+    const r = this;
+    (this.promise.then((l) => {
+      if (!r._listeners) return;
+      let o = r._listeners.length;
+      for (; o-- > 0; ) r._listeners[o](l);
+      r._listeners = null;
+    }),
+      (this.promise.then = (l) => {
+        let o;
+        const s = new Promise((i) => {
+          (r.subscribe(i), (o = i));
+        }).then(l);
+        return (
+          (s.cancel = function () {
+            r.unsubscribe(o);
+          }),
+          s
+        );
+      }),
+      t(function (o, s, i) {
+        r.reason || ((r.reason = new Yn(o, s, i)), n(r.reason));
+      }));
+  }
+  throwIfRequested() {
+    if (this.reason) throw this.reason;
+  }
+  subscribe(t) {
+    if (this.reason) {
+      t(this.reason);
+      return;
+    }
+    this._listeners ? this._listeners.push(t) : (this._listeners = [t]);
+  }
+  unsubscribe(t) {
+    if (!this._listeners) return;
+    const n = this._listeners.indexOf(t);
+    n !== -1 && this._listeners.splice(n, 1);
+  }
+  toAbortSignal() {
+    const t = new AbortController(),
+      n = (r) => {
+        t.abort(r);
+      };
+    return (
+      this.subscribe(n),
+      (t.signal.unsubscribe = () => this.unsubscribe(n)),
+      t.signal
+    );
+  }
+  static source() {
+    let t;
+    return {
+      token: new ep(function (l) {
+        t = l;
+      }),
+      cancel: t,
+    };
+  }
+};
+function kv(e) {
+  return function (n) {
+    return e.apply(null, n);
+  };
+}
+function jv(e) {
+  return C.isObject(e) && e.isAxiosError === !0;
+}
+const gi = {
+  Continue: 100,
+  SwitchingProtocols: 101,
+  Processing: 102,
+  EarlyHints: 103,
+  Ok: 200,
+  Created: 201,
+  Accepted: 202,
+  NonAuthoritativeInformation: 203,
+  NoContent: 204,
+  ResetContent: 205,
+  PartialContent: 206,
+  MultiStatus: 207,
+  AlreadyReported: 208,
+  ImUsed: 226,
+  MultipleChoices: 300,
+  MovedPermanently: 301,
+  Found: 302,
+  SeeOther: 303,
+  NotModified: 304,
+  UseProxy: 305,
+  Unused: 306,
+  TemporaryRedirect: 307,
+  PermanentRedirect: 308,
+  BadRequest: 400,
+  Unauthorized: 401,
+  PaymentRequired: 402,
+  Forbidden: 403,
+  NotFound: 404,
+  MethodNotAllowed: 405,
+  NotAcceptable: 406,
+  ProxyAuthenticationRequired: 407,
+  RequestTimeout: 408,
+  Conflict: 409,
+  Gone: 410,
+  LengthRequired: 411,
+  PreconditionFailed: 412,
+  PayloadTooLarge: 413,
+  UriTooLong: 414,
+  UnsupportedMediaType: 415,
+  RangeNotSatisfiable: 416,
+  ExpectationFailed: 417,
+  ImATeapot: 418,
+  MisdirectedRequest: 421,
+  UnprocessableEntity: 422,
+  Locked: 423,
+  FailedDependency: 424,
+  TooEarly: 425,
+  UpgradeRequired: 426,
+  PreconditionRequired: 428,
+  TooManyRequests: 429,
+  RequestHeaderFieldsTooLarge: 431,
+  UnavailableForLegalReasons: 451,
+  InternalServerError: 500,
+  NotImplemented: 501,
+  BadGateway: 502,
+  ServiceUnavailable: 503,
+  GatewayTimeout: 504,
+  HttpVersionNotSupported: 505,
+  VariantAlsoNegotiates: 506,
+  InsufficientStorage: 507,
+  LoopDetected: 508,
+  NotExtended: 510,
+  NetworkAuthenticationRequired: 511,
+  WebServerIsDown: 521,
+  ConnectionTimedOut: 522,
+  OriginIsUnreachable: 523,
+  TimeoutOccurred: 524,
+  SslHandshakeFailed: 525,
+  InvalidSslCertificate: 526,
+};
+Object.entries(gi).forEach(([e, t]) => {
+  gi[t] = e;
+});
+function tp(e) {
+  const t = new on(e),
+    n = _d(on.prototype.request, t);
+  return (
+    C.extend(n, on.prototype, t, { allOwnKeys: !0 }),
+    C.extend(n, t, null, { allOwnKeys: !0 }),
+    (n.create = function (l) {
+      return tp(dn(e, l));
+    }),
+    n
+  );
+}
+const V = tp(Yr);
+V.Axios = on;
+V.CanceledError = Yn;
+V.CancelToken = Nv;
+V.isCancel = Kd;
+V.VERSION = Zd;
+V.toFormData = Io;
+V.AxiosError = z;
+V.Cancel = V.CanceledError;
+V.all = function (t) {
+  return Promise.all(t);
+};
+V.spread = kv;
+V.isAxiosError = jv;
+V.mergeConfig = dn;
+V.AxiosHeaders = ze;
+V.formToJSON = (e) => bd(C.isHTMLForm(e) ? new FormData(e) : e);
+V.getAdapter = qd.getAdapter;
+V.HttpStatusCode = gi;
+V.default = V;
+const {
+    Axios: x0,
+    AxiosError: w0,
+    CanceledError: S0,
+    isCancel: E0,
+    CancelToken: C0,
+    VERSION: A0,
+    all: N0,
+    Cancel: k0,
+    isAxiosError: j0,
+    spread: T0,
+    toFormData: P0,
+    AxiosHeaders: R0,
+    HttpStatusCode: O0,
+    formToJSON: _0,
+    getAdapter: L0,
+    mergeConfig: I0,
+  } = V,
+  Pe = S.createContext(),
+  Tv = (e) => {
+    const t = "₹",
+      r = "http://localhost:4000",
+      [l, o] = S.useState(""),
+      [s, i] = S.useState(!1),
+      [a, u] = S.useState({}),
+      [f, m] = S.useState([]),
+      [y, E] = S.useState(localStorage.getItem("token") || ""),
+      g = da(),
+      v = async (A) => {
+        const R = { ...a };
+        if (((R[A] = (R[A] || 0) + 1), u(R), y))
+          try {
+            await V.post(
+              r + "/api/cart/add",
+              { itemId: A },
+              { headers: { Authorization: `Bearer ${y}` } },
+            );
+          } catch (_) {
+            U.error(_.message);
+          }
+      },
+      x = (A) => !!a[A],
+      p = () => {
+        g("/cart");
+      },
+      d = () => {
+        let A = 0;
+        for (const R in a) A += a[R];
+        return A;
+      },
+      h = async (A, R) => {
+        const _ = { ...a };
+        if ((R <= 0 ? delete _[A] : (_[A] = R), u(_), y))
+          try {
+            await V.post(
+              r + "/api/cart/update",
+              { itemId: A, quantity: R },
+              { headers: { Authorization: `Bearer ${y}` } },
+            );
+          } catch (W) {
+            U.error(W.message);
+          }
+      },
+      w = () => {
+        let A = 0;
+        for (const R in a) {
+          const _ = f.find((W) => W._id === R);
+          _ && (A += _.price * a[R]);
+        }
+        return A;
+      },
+      N = async () => {
+        try {
+          const A = await V.get(r + "/api/product/list");
+          A.data.success && m(A.data.products.reverse());
+        } catch (A) {
+          U.error(A.message);
+        }
+      },
+      P = async (A) => {
+        try {
+          const R = await V.post(
+            r + "/api/cart/get",
+            {},
+            { headers: { Authorization: `Bearer ${A}` } },
+          );
+          R.data.success && u(R.data.cartData);
+        } catch (R) {
+          U.error(R.message);
+        }
+      };
+    (S.useEffect(() => {
+      N();
+    }, []),
+      S.useEffect(() => {
+        y && (localStorage.setItem("token", y), P(y));
+      }, [y]));
+    const k = {
+      products: f,
+      currency: t,
+      delivery_fee: 0,
+      search: l,
+      setSearch: o,
+      showSearch: s,
+      setShowSearch: i,
+      cartItems: a,
+      addToCart: v,
+      isInCart: x,
+      goToCart: p,
+      updateQuantity: h,
+      getCartCount: d,
+      getCartAmount: w,
+      navigate: g,
+      backendUrl: r,
+      setToken: E,
+      token: y,
+      setCartItems: u,
+    };
+    return c.jsx(Pe.Provider, { value: k, children: e.children });
+  },
+  st = ({ text1: e, text2: t }) =>
+    c.jsxs("div", {
+      className: "inline-flex gap-2 items-center mb-3",
+      children: [
+        c.jsxs("p", {
+          className: " text-[#D81B60]",
+          children: [
+            e,
+            " ",
+            c.jsx("span", {
+              className: "text-gray-700 font-medium  ",
+              children: t,
+            }),
+          ],
+        }),
+        c.jsx("p", {
+          className: "w-8 sm:w-12 h-[1px] sm:h-[2px] bg-gray-700 ",
+        }),
+      ],
+    }),
+  ya = ({ id: e, image: t, name: n, price: r }) => {
+    const {
+      currency: l,
+      addToCart: o,
+      isInCart: s,
+      goToCart: i,
+    } = S.useContext(Pe);
+    return c.jsxs("div", {
+      className: "text-gray-700 cursor-pointer",
+      children: [
+        c.jsxs(lo, {
+          onClick: () => scrollTo(0, 0),
+          to: `/product/${e}`,
+          children: [
+            c.jsx("div", {
+              className: "overflow-hidden",
+              children: c.jsx("img", {
+                className:
+                  "w-full h-60 object-cover hover:scale-110 transition ease-in-out",
+                src: t[0],
+                alt: "product images",
+              }),
+            }),
+            c.jsx("p", { className: "pt-3 pb-1 text-sm", children: n }),
+            c.jsxs("p", { className: "text-sm font-medium", children: [l, r] }),
+          ],
+        }),
+        s(e)
+          ? c.jsx("button", {
+              onClick: i,
+              className: "bg-black text-white px-8 py-3 text-sm mt-6",
+              children: "Go to Cart",
+            })
+          : c.jsx("button", {
+              onClick: () => o(e),
+              className: "bg-black text-white px-8 py-3 text-sm mt-6",
+              children: "Add to Cart",
+            }),
+      ],
+    });
+  },
+  Pv = () => {
+    const { products: e } = S.useContext(Pe),
+      [t, n] = S.useState([]);
+    return (
+      S.useEffect(() => {
+        n(e.slice(0, 10));
+      }, [e]),
+      c.jsxs("div", {
+        className: "my-10",
+        children: [
+          c.jsx("div", {
+            className: "text-center py-8 text-3xl",
+            children: c.jsx(st, { text1: "LATEST", text2: "PRODUCTS" }),
+          }),
+          c.jsx("div", {
+            className: "grid grid-cols-2 sm:grid-cols-3 gap-4 gap-y-6",
+            children: t.map((r, l) =>
+              c.jsx(
+                ya,
+                { id: r._id, image: r.image, name: r.name, price: r.price },
+                l,
+              ),
+            ),
+          }),
+        ],
+      })
+    );
+  },
+  Rv = () =>
+    c.jsx("div", {
+      className: "w-full overflow-hidden bg-pink-50 py-2",
+      children: c.jsxs("div", {
+        className: "whitespace-nowrap flex animate-marquee",
+        children: [
+          c.jsx("span", {
+            className: "mx-8 text-[#D81B60] font-semibold text-lg",
+            children: "🌿 Welcome to Nandi HAIR OIL",
+          }),
+          c.jsx("span", {
+            className: "mx-8 text-[#D81B60] font-semibold text-lg",
+            children: "100% Natural Hair Oil & Shampoo",
+          }),
+          c.jsx("span", {
+            className: "mx-8 text-[#D81B60] font-semibold text-lg",
+            children: "Most PowerFul Natural Ingredients",
+          }),
+          c.jsx("span", {
+            className: "mx-8 text-[#D81B60] font-semibold text-lg",
+            children: "✨ Made in INDIA",
+          }),
+        ],
+      }),
+    });
+var np = {
+    color: void 0,
+    size: void 0,
+    className: void 0,
+    style: void 0,
+    attr: void 0,
+  },
+  ec = M.createContext && M.createContext(np),
+  Ov = ["attr", "size", "title"];
+function _v(e, t) {
+  if (e == null) return {};
+  var n = Lv(e, t),
+    r,
+    l;
+  if (Object.getOwnPropertySymbols) {
+    var o = Object.getOwnPropertySymbols(e);
+    for (l = 0; l < o.length; l++)
+      ((r = o[l]),
+        !(t.indexOf(r) >= 0) &&
+          Object.prototype.propertyIsEnumerable.call(e, r) &&
+          (n[r] = e[r]));
+  }
+  return n;
+}
+function Lv(e, t) {
+  if (e == null) return {};
+  var n = {};
+  for (var r in e)
+    if (Object.prototype.hasOwnProperty.call(e, r)) {
+      if (t.indexOf(r) >= 0) continue;
+      n[r] = e[r];
+    }
+  return n;
+}
+function io() {
+  return (
+    (io = Object.assign
+      ? Object.assign.bind()
+      : function (e) {
+          for (var t = 1; t < arguments.length; t++) {
+            var n = arguments[t];
+            for (var r in n)
+              Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
+          }
+          return e;
+        }),
+    io.apply(this, arguments)
+  );
+}
+function tc(e, t) {
+  var n = Object.keys(e);
+  if (Object.getOwnPropertySymbols) {
+    var r = Object.getOwnPropertySymbols(e);
+    (t &&
+      (r = r.filter(function (l) {
+        return Object.getOwnPropertyDescriptor(e, l).enumerable;
+      })),
+      n.push.apply(n, r));
+  }
+  return n;
+}
+function ao(e) {
+  for (var t = 1; t < arguments.length; t++) {
+    var n = arguments[t] != null ? arguments[t] : {};
+    t % 2
+      ? tc(Object(n), !0).forEach(function (r) {
+          Iv(e, r, n[r]);
+        })
+      : Object.getOwnPropertyDescriptors
+        ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n))
+        : tc(Object(n)).forEach(function (r) {
+            Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(n, r));
+          });
+  }
+  return e;
+}
+function Iv(e, t, n) {
+  return (
+    (t = Uv(t)),
+    t in e
+      ? Object.defineProperty(e, t, {
+          value: n,
+          enumerable: !0,
+          configurable: !0,
+          writable: !0,
+        })
+      : (e[t] = n),
+    e
+  );
+}
+function Uv(e) {
+  var t = zv(e, "string");
+  return typeof t == "symbol" ? t : t + "";
+}
+function zv(e, t) {
+  if (typeof e != "object" || !e) return e;
+  var n = e[Symbol.toPrimitive];
+  if (n !== void 0) {
+    var r = n.call(e, t);
+    if (typeof r != "object") return r;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return (t === "string" ? String : Number)(e);
+}
+function rp(e) {
+  return (
+    e &&
+    e.map((t, n) => M.createElement(t.tag, ao({ key: n }, t.attr), rp(t.child)))
+  );
+}
+function va(e) {
+  return (t) =>
+    M.createElement(Bv, io({ attr: ao({}, e.attr) }, t), rp(e.child));
+}
+function Bv(e) {
+  var t = (n) => {
+    var { attr: r, size: l, title: o } = e,
+      s = _v(e, Ov),
+      i = l || n.size || "1em",
+      a;
+    return (
+      n.className && (a = n.className),
+      e.className && (a = (a ? a + " " : "") + e.className),
+      M.createElement(
+        "svg",
+        io(
+          { stroke: "currentColor", fill: "currentColor", strokeWidth: "0" },
+          n.attr,
+          r,
+          s,
+          {
+            className: a,
+            style: ao(ao({ color: e.color || n.color }, n.style), e.style),
+            height: i,
+            width: i,
+            xmlns: "http://www.w3.org/2000/svg",
+          },
+        ),
+        o && M.createElement("title", null, o),
+        e.children,
+      )
+    );
+  };
+  return ec !== void 0
+    ? M.createElement(ec.Consumer, null, (n) => t(n))
+    : t(np);
+}
+function Dv(e) {
+  return va({
+    attr: { viewBox: "0 0 576 512" },
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M0 432c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V256H0v176zm192-68c0-6.6 5.4-12 12-12h136c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H204c-6.6 0-12-5.4-12-12v-40zm-128 0c0-6.6 5.4-12 12-12h72c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H76c-6.6 0-12-5.4-12-12v-40zM576 80v48H0V80c0-26.5 21.5-48 48-48h480c26.5 0 48 21.5 48 48z",
+        },
+        child: [],
+      },
+    ],
+  })(e);
+}
+function Fv(e) {
+  return va({
+    attr: { viewBox: "0 0 640 512" },
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M624 352h-16V243.9c0-12.7-5.1-24.9-14.1-33.9L494 110.1c-9-9-21.2-14.1-33.9-14.1H416V48c0-26.5-21.5-48-48-48H112C85.5 0 64 21.5 64 48v48H8c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h272c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H40c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h208c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H8c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h208c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H64v128c0 53 43 96 96 96s96-43 96-96h128c0 53 43 96 96 96s96-43 96-96h48c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM160 464c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm320 0c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm80-208H416V144h44.1l99.9 99.9V256z",
+        },
+        child: [],
+      },
+    ],
+  })(e);
+}
+function Mv(e) {
+  return va({
+    attr: { viewBox: "0 0 512 512" },
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M255.545 8c-66.269.119-126.438 26.233-170.86 68.685L48.971 40.971C33.851 25.851 8 36.559 8 57.941V192c0 13.255 10.745 24 24 24h134.059c21.382 0 32.09-25.851 16.971-40.971l-41.75-41.75c30.864-28.899 70.801-44.907 113.23-45.273 92.398-.798 170.283 73.977 169.484 169.442C423.236 348.009 349.816 424 256 424c-41.127 0-79.997-14.678-110.63-41.556-4.743-4.161-11.906-3.908-16.368.553L89.34 422.659c-4.872 4.872-4.631 12.815.482 17.433C133.798 479.813 192.074 504 256 504c136.966 0 247.999-111.033 248-247.998C504.001 119.193 392.354 7.755 255.545 8z",
+        },
+        child: [],
+      },
+    ],
+  })(e);
+}
+const Hv = () =>
+    c.jsxs("div", {
+      className:
+        "flex flex-col sm:flex-row justify-around gap-12 sm:gap-2 text-center py-20 text-xs sm:text-sm md:text-base text-gray-700",
+      children: [
+        c.jsxs("div", {
+          children: [
+            c.jsx(Dv, { className: "m-auto mb-2 text-xl" }),
+            c.jsx("p", {
+              className: "font-semibold text-[#D81B60]",
+              children: c.jsx("b", { children: "PAYMENT POLICY" }),
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "Prepaid only",
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "We accept UPI and online payments",
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "No Cash on Delivery (COD)",
+            }),
+            c.jsxs("p", {
+              className: "text-gray-500",
+              children: [
+                " ",
+                c.jsx("b", { children: "Imp Note" }),
+                " : Once an order is placed,",
+                c.jsx("br", {}),
+                " it cannot be cancelled under any circumstances.",
+              ],
+            }),
+          ],
+        }),
+        c.jsxs("div", {
+          children: [
+            c.jsx(Mv, { className: "m-auto mb-2 text-xl" }),
+            c.jsx("p", {
+              className: "font-semibold text-[#D81B60]",
+              children: c.jsx("b", { children: "RETURN POLICY" }),
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "Returns allowed only if the product is damaged",
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "Damage during shipping or expired on arrival",
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "No returns for personal choice",
+            }),
+          ],
+        }),
+        c.jsxs("div", {
+          children: [
+            c.jsx(Fv, { className: "m-auto mb-2 text-xl" }),
+            c.jsx("p", {
+              className: "font-semibold text-[#D81B60]",
+              children: c.jsx("b", { children: "SHIPPING POLICY" }),
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "Delivery within 5–7 business days (All India)",
+            }),
+            c.jsx("p", {
+              className: "text-gray-500",
+              children: "Tracking will be available in the orders section",
+            }),
+          ],
+        }),
+      ],
+    }),
+  Vv = () =>
+    c.jsxs("div", { children: [c.jsx(Rv, {}), c.jsx(Pv, {}), c.jsx(Hv, {})] }),
+  Wv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAnCAYAAABnlOo2AAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAL2SURBVHgBxVhLktowEG0b9vHsYDXOCcJ3z5wgcAKSE4Q5wXADyCpLnBMMOUHImgKcE0RZkV3IAYC8dklO4wxYdhnzqlT6S8/drVbLDuVAo9HwKpVKD8Xh8XhsIPd1V+g4jkI+X61WnykHHMqIdrvdB4mJIHEOCuTGWYlVsgxutVpjZJ+QPIvhPKZfr9ed7Xa7IEu4tgM1mSdTh5R2h8NhjNxfr9cOJ9SbSCO0KTH1Sc+1gpXKsOA7ZDNTx6YBsscwDHcvjYeN+VDXBKkv5jxg/IIKIvSDtM3g6+ebzWZgM6/ZbAYgNdRVBSm+TpuTqjI2YkFGIT2SJTB2hMxI0YfkemlzUglh0bemjK9dQOyKLKFVOo03c91h2hwbo24IcgFlBGznm6j20sbbEJJHXFF2qCyDXzTqbrfb2O/3RjITQYpt4g9lg6fXYLAKIxuEpw+Xy2V4kRAfVwycQTU9KgFsk/jw99IuHUkGRrchOy9cJHbaR0XSqppWkPlqyLAXBvs5XQlY3xNO08Pez8gjHxVJSF+Yz4YMUjPL8c6DpEaMJ3c1iTdmIEvm2mQYeo/A1EEu8nfm2Pv0j9CCysN3UfZiQiDhm1aITskZfFMjHZEmlBOYO9VrjGU79o0vZ7armFAKjLsfUX58SKwVAUdeiaofE+KYRnTIQSyxjzofU35MdfwUJNpjCUFakYSiU8biFATuzsU5RYNjcxjzb0MO4cndf4Q48qMSkRSGy/5A9CsqH8oUoLZXbrVa9U1DIhYuC/Kk3VkH+ddCQgj3LvTmm5p+5JUK6YsQaXgsoXvRX8rpSuDEObrnOkuE3NNnQr6p3UJlwE9R9txL91gZSN5nNz9lyfvMvXSPlYST++zEhkAu64uiUELENiR7yrpUL+wZEVKmZvP2Lhr6z0oEaChkQoFpQCgwQ8Cf+v4uCp1Op0finxNsKHQ4JkFhI4//LaD/rDy4rEMUBje66SWZAb9Eon+Mv4BarfaFjx06WHQ1KgGaCP+uiZ/TfwGEUnnMaG3eugAAAABJRU5ErkJggg==",
+  Qv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAYAAACoPemuAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFRSURBVHgB7ZfhTcMwFITPEf/JCBkBNggTUCYAJqAj0A1ggzABZYHEbJANmm4QFgicwUJVlTq8F6Wkkj/p5DaX1Ff7pc0zEJLn+ROHB8ElDXVjra0F1yCBHEkoR0ZdQ8gZ9DSUDfgZlUPJqGDcnvtDJrc8x4hgmq08CoZfbAFZDdz5saXWgfNSauFf115/wX3uygX7xPxYuq0sMC/cir2Z/aM7K8jatleYCH9zVP7tI+da7fqzLf4YTMpsg6l++Vm3GX7+M99ZtOuAX9N/gQLtirlJl9QrQ6QBvzjgTxbsd7IkSc4V/iCx+KXEYFJiMCkxmJQYTEoMJkUbrPFjW5blNuCj67oPKNB24s/U1hiz6TNdY8HHnW+/qqoWClTBOLGbrBg4J+gPEYtfykk2I6lvKqYi2AuEgl1QG/wTfVupur1H0uwf6FuxS+oWx6Pt6z2/APN7VZph5zBWAAAAAElFTkSuQmCC",
+  $v =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAkCAYAAACJ8xqgAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEJwAABCcASbNOjQAAAGASURBVEhLrZa7cYQwFEX5RiRbwpawLoEEhtAVeN2BOzCuxHYFJMzwSWjBJVCCIzLA74KQWRAgBGcG0GOGw9WHERrIsizM8/y9Kw6iJ0lyN03zk9Wh53kfrK2EQbywNgjxAtZWwqiq6pmuP32paUh7RKrjFEXRxXGcgpo31KCu69cgCL5YKU0nBGdJuRBQV6/UZUiv/Z390gchEEnbtn3yfZ+P8xoGu3IoTUmpXGqW/Z1OWNBa5UOxxizhwDRp0zS/uq67W0kXhUBFuioEe6WbQiCSYqIw3qjHzCZFxHSi6HO90FHgRajHSCUcmCallCWldcdJdwnBlnS3EKxJlYQgjuObZVkFxhP1IJWaFBG2bWu0fFj1j5IQXSZZRMdDOqUunzoppy4bGRmQEk5lJFr8njeFe2RgVbhXBhaFKjIgFKrKwEw4lQGaUbVNCnuzQHaXlQEuHG30U9k3K6Xouiz6a1CRAf1MGTDOlAGDlgR/mDaityMyDi2VME3TE36JNe0PEvQ33QXCa5oAAAAASUVORK5CYII=",
+  bv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAnCAYAAACBvSFyAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAN4SURBVHgBzVg7ctpAGF4BRbrQ2TMuopzAiu2CVMFdOucGOCcInMBwAsMJwCeIXaU0dGQGiLiBUpF0KhmGR75PrMhK6LHi4fE/s7MP7e7/7b//a2WIHejq6qq8Wq0qKGV0TTlss+RyuYfBYNAVGcjIMtmyLDOfz7cl8yTqLJfLhm3bjjgkCACwcMpnNIuaSxwAudYBkhMaRAkAwHcfACThgkEd5cNoNDJYpHQ6yjKuecbaVNB5oUFnZ2dtVCUJwEH5iBM+/QH5c9D8PZlMnk5OTsaGYXzG0BuCRnuK8V7S/qnXIa/hl9/H6d+niRhLqlhzL7uuXOPGzU+9DmxWUbodnTvGnCakZcsur+NTIg+RQhCn5bdxokehSVjX3TDJ5SyxD4jQxm6G6WOlbYpDgYCIdc2T9FZpu3uBoDVsJqeINbSu7LdxjbbYB0RID6o6dk+/gqv7ogz19gIhN/DFWVRMLw5AUXpWjyCRbppFpTorOKEpHNBf5WTW6ekpy098C9w1AxuqH0JRRIC4Ds8LU5bYcYcT1gOL12boSGbUl4DO4CqrkEIrbe+sUXQLSBQxtqAQwIPQoEwgJBAq3X1I8TbMMc4w3tIN4zuBUMAwOJ2DseltZBgMbOOkGPGqaWdJlEolk/VisSjSkxYKBWc6nbq7SEILBBnOZrMbBrNQXhlFBOGg2LQegOyl6UcsCOl0KlRAjZwykaQpt4bD4aM2iMvLSzKmZzRFDNESxPrUfuFcKmuSW4/MOwMgpMY3USoRDG3UPAnduBN394rVWJQiSjliWgN5aX0LhOLzLZU5ShPN1q6mJ5PkOzRvQ586API1AOLi4qKtToTYyLxxKLuPcXI1AGkaEsAtqrYCoA7mDXEEAi/qWlV2vSTYC+UQ+Y0yr3MsACScvMbwLrtUgW8eCFV5+HwTRybw2wQ2KrCf1GzMKkvg2ZVwekfpFjMluoei+XweUHYfxGZQJ4fclyBtm8pPv4NSK8hxR/z3D6y74sikKr8via4/QFt+CWmo5IFgJqSA8B7AiB8V8UKkuu1qRDrPdK3Lxy1qPvld5g380O/3nagN/TwDymficGyfY50p/2nUojxwOIBVpZ8/ynUAzC3C+VbyGzBRPun59wXNjvr8OwRREkxwor4lZlb8QYLqHaRTlgktJeTVcXmDAt5h8ivW8YFv0ae4YPgPspPhtg0cN1gAAAAASUVORK5CYII=",
+  Kv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAAAnCAYAAACMo1E1AAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAANlSURBVHgBzVi9ctpAEF6JxiWdx5WVNxAeF3SWu3R2myq8gSnTIbqUdpnOrjKpEspUyLVt0CPIFXShTIYB8i3eE8dxQsKAhm9GoPvb+7R7t7d7Dm2I8/PzYDqdXjmO489mMw9VntacoD5Bfey6buf5+TmiLeAU6eT7fhWTNfF6g6dKxZHgifAx7TiOE9oQzp5I2dDu9XrhJgMyyYGYB2JdWjYbwWQjmO4e2ojwH/f7/VdtjI+/U4y7Rr8A7Z4hNsG4y6JadDKI+UKsqpGK8BeCzCMVBMQ0QLBlkBwJwThvvJNHjDWFJ4SsO3onILIJmS1afGwhgo4hhE3Z14jxzrt8z2K2EPSgwa6mRSZYWyfbXSosa2xnxBgsh+WxXKnizdblTUd55M7OzkKSxS+m3BkxkyBeR1LFlrrJ6l/hH1H5T1UJAV8g6DftAcPhcHR8fPwP832UKh/lb6j/a/ada04WqyKWbLP4iwDyb2X3M6pZ2lNmDWhBLqQSgHnaWrFp6+PIWdmVAQn82AcqCVjnf0g2oLiWSG93+RBXBayDiMrFvXqBaa/MRpejC1UA0V9UIjB3etrAar7Z7krYo/BKJWIymaQnhOUcnm+ItLLIebdLGH7UM9tdOmAcPLlEFWq12imVCIn/FBKz3dUOYuuO2ScqlYqnzZ2Y7exK0k0AXxNQiQAh3ceubEZ2wh2t3KByEagXEF3xsa4cGSqEqWIZBFQCcHQ1aBGiJbbwX+3WW1XBMT+Vg5Y2Z2TrMCcH03KINJKOAb6qSXuEyPdUmfNaW795sMmB3snJyREt1kAdAeAPDgxpx5DA9jtej4QYJ08dW9/UCbP2LPG9RzsmZuYpINbO6p+SQ6eRJb7fGUFbki7zUS45ITjPyA2C/W3XII+XlNNbmtx1G+vGFc746e0GKXx5eXmgguAoG9pp8dWEqpPrDF1u5h3K2rsSIwlOSeLhe5IOPiB5enpKPXu9XvfG4zFfjV3Qm0NfyklVLozXzxgb5hHMvQIDyZYhaGNIHsy+9I7XdobcFYKVPMFwJ49wKw9sCkxQNUxShNRXvH7iPFjPTUXu3K9KVQB35gwGg0j1KXR5qANh1QUEXksE4+lmF1fEazPms7LIjdQ6DW5Mbh/IIphr1jKQZeKDIMewETwYcgydIJ+5/wFYW/TpXDoMoAAAAABJRU5ErkJggg==",
+  Xv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHASURBVHgBtVZLUsJAEO0OaFmuuIHhBIJLyg/ZWIIL8QTGI3gCOQKcQG+gLKwswVLLnXID4AbZiR/S9owEyWQSJxZ5izB00/2mH9M9QcgIevDqYMEZzKiH+81b0ziEjKAnbwQENq98+Hwvo3Pqm8RZkAGyGkkigCUoblRMYzMRScmWgXQChshGBFBXvrtgCGOiqGwhsCTtqySKybbgMpPPiIheb0oQly2ES33pT4U83oveSKaqAGElJcuYn4NEv+g5mebRI8gV5P9IR3JHOfLgnOgLnPzIaCjyR0YQj5dLJmzDykAd3G1eiFVs1s374oo9NvwXQp0CuVhr3oem2PHGvcZASoloPJkVcPy0ukwi86ZFcHWjTJVxJbzRss6V3rCIRleACRIromfPhhmMICs2Axt3jieqObkiQuMrIII3y9WZk4kC8ysgAtLPRC2RlE3MN32mDmBQZdHbej/U6eVuSzUW9bmEbKTuVO2NIZ9KsY733LTQ4md32aSXLqCWYtH3RthzANd/xCdU9FuFDwVsY+2om/QTdBpj/jjn8TVejC+kWFtojzf1+T9ax234sCboHA7BEDJujQ74NaynvoZ9A1WXpcuUkbt/AAAAAElFTkSuQmCC",
+  Yv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAZCAYAAAAv3j5gAAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHESURBVHgBtVVNTsJQEP6mgmtuIO5cGC0nEE/g74KdeARPIDdQTqBLEwXhBnACiBDjjnIDgiuBvvFRrOnPezhN5EtI6XSmX2b6ffMIGcGXbhmKr0CqTY1BS1pHyAi+OBjpS1H/JvCdXWr1J5I6BxkQdLMiWaKA3MKV1mYiAuuRRaGcEwiRjQhcjt0SqhBCTJQYW4gCX+6XJfXyjpJjCyEcn0h1fOoWsKV6SHe0hEh9AdGvN+xUrs60K4zh6Vd17Czac0HexQFjs5iE38jDJsEhUX52vDEyRh9qdhwTA5/v34KcGv4LzPfUHNws/6ZUF/iCnQeYFSYk0NNhrtLroBuGjPLmyl4R8/ydfnyK7Cwd+J9n1PJicl/ro8imFnLAo+bbrumR80eh6AiQwNoRV1w9PjVCVvBWkZq9cTJs72iuxEdAHH7VFLUTsfwIiIESR8k6omBstt2mvQF/UQKrGsxMZT4v7SSjOWOuaWxpb/S157pGz5G/tEU9GrKMLukf7Q01LUUNGGS9DDur9cWPifyU/8wdQeFHkFreqkaNYR0W0NOHpy/Xen15kfWVsoV9M3zlD5Hzx/T83ocQq42yfQR/2k5uhm9CG7C+Nfr7TwAAAABJRU5ErkJggg==",
+  Jv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAAA2CAYAAABgMA/LAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADLSURBVHgB7dmxDcIwEEbhC2koKTMCZTZDlHQuKTNCVmEDj+GOjMBZSJAGxbJdHPH7JCv9r9jN60SN4+j0c9FzEqwtembv/bXTkSZ5j4TfXBzqKfxJW5aDIEkcahJsmfsQwmMYhnj1znqOgrX4mN/1Mb8JAAAAAAAAAPytTgo00AO/XU8yNdYDXclQLfVAul6qkqFa6oFzL5ka6YF0PQAAAAAAAAA7UNT1ajPYCcu7Xm3GO6GzNJTlTkjXS2VpKMudML/r1Wa0E3663gvhCDx/4CktcwAAAABJRU5ErkJggg==",
+  Gv = "/assets/razorpay_logo-DrY6yMWi.png",
+  qv =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAACXBIWXMAABCcAAAQnAEmzTo0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFkSURBVHgBpdW/ToNAHAfwO64QR8Zu4ubIn8VRRyd1dJIESBjxCazvAQm+Qd9ANjeY3Tp2NCwMBPD3S0BJS487+k2a3pVfP/lxHEAJJAgCs+s6PY7jjJyRKIr0siwfNU3LGKJt2xbwu+s4Ds3zPCMLEoahUVXVF6XUBc9UoNPL4SCM33zf3xDJIFrX9ScMjd7RGXT4bdv2FczNvu5WpvMJdAcd3zOcFEWxXYKfQO/SNN2xoUgW56E4Z+NiUXwOPYJFcBEUQ8mJeJ6XwtfLXyGl76vVKhVBufAUDvmBjz6HYhgPnliWCxEUo5CZqKq66Tv9/5OibHnobMejC7U+OHQzt8+ZAGrgHE8fLmAGw+u+hLvPFVEU1zRJkieYfgx1vGcLE0WHNRW9iZgMOkQEZ7KoKM6WoCI4XYqOc3iHgvGqNE2jn4NiYLe4ZLRbYFs+4Btkb1mWDpM9oM+y6BBcFnRguMYH1i/jdovSfDk2aAAAAABJRU5ErkJggg==",
+  Zv = "/assets/HairOil_photo1-CjibGVLL.jpeg",
+  e0 = "/assets/Footer_Title_image-CvpJOoWK.png",
+  t0 = "/assets/Nandi_Title_Header-SvntkR1N.png",
+  Ae = {
+    cart_icon: Wv,
+    dropdown_icon: $v,
+    profile_icon: bv,
+    search_icon: Kv,
+    star_dull_icon: Xv,
+    star_icon: Yv,
+    bin_icon: Qv,
+    menu_icon: Jv,
+    razorpay_logo: Gv,
+    cross_icon: qv,
+    HairOil_photo1: Zv,
+    Footer_Title_image: e0,
+    Nandi_Title_Header: t0,
+  },
+  n0 = () => {
+    const { products: e, search: t, showSearch: n } = S.useContext(Pe),
+      [r, l] = S.useState(!1),
+      [o, s] = S.useState([]),
+      [i, a] = S.useState([]),
+      [u, f] = S.useState([]),
+      [m, y] = S.useState("relavent"),
+      E = (p) => {
+        i.includes(p.target.value)
+          ? a((d) => d.filter((h) => h !== p.target.value))
+          : a((d) => [...d, p.target.value]);
+      },
+      g = (p) => {
+        u.includes(p.target.value)
+          ? f((d) => d.filter((h) => h !== p.target.value))
+          : f((d) => [...d, p.target.value]);
+      },
+      v = () => {
+        let p = e.slice();
+        (n &&
+          t &&
+          (p = p.filter((d) => d.name.toLowerCase().includes(t.toLowerCase()))),
+          i.length > 0 && (p = p.filter((d) => i.includes(d.category))),
+          u.length > 0 && (p = p.filter((d) => u.includes(d.subCategory))),
+          s(p));
+      },
+      x = () => {
+        let p = o.slice();
+        switch (m) {
+          case "low-high":
+            s(p.sort((d, h) => d.price - h.price));
+            break;
+          case "high-low":
+            s(p.sort((d, h) => h.price - d.price));
+            break;
+          default:
+            v();
+            break;
+        }
+      };
+    return (
+      S.useEffect(() => {
+        v();
+      }, [i, u, t, n, e]),
+      S.useEffect(() => {
+        x();
+      }, [m]),
+      c.jsxs("div", {
+        className: "flex flex-col sm:flex-row gap-1 sm:gap-10 pt-10 border-t",
+        children: [
+          c.jsxs("div", {
+            className: "min-w-60",
+            children: [
+              c.jsxs("p", {
+                onClick: () => l(!r),
+                className:
+                  "my-2 text-xl flex items-center cursor-pointer gap-2",
+                children: [
+                  "FILTERS",
+                  c.jsx("img", {
+                    className: `h-3 sm:hidden ${r ? "rotate-90" : ""}`,
+                    src: Ae.dropdown_icon,
+                    alt: "",
+                  }),
+                ],
+              }),
+              c.jsxs("div", {
+                className: `border border-gray-300 pl-5 py-3 mt-6 ${r ? "" : "hidden"} sm:block`,
+                children: [
+                  c.jsx("p", {
+                    className: "mb-3 text-sm font-medium",
+                    children: "CATEGORIES",
+                  }),
+                  c.jsx("div", {
+                    className:
+                      "flex flex-col gap-2 text-sm font-light text-gray-700",
+                    children: c.jsxs("p", {
+                      className: "flex gap-2",
+                      children: [
+                        c.jsx("input", {
+                          className: "w-3",
+                          type: "checkbox",
+                          value: "All",
+                          onChange: E,
+                        }),
+                        " All",
+                      ],
+                    }),
+                  }),
+                ],
+              }),
+              c.jsxs("div", {
+                className: `border border-gray-300 pl-5 py-3 my-5 ${r ? "" : "hidden"} sm:block`,
+                children: [
+                  c.jsx("p", {
+                    className: "mb-3 text-sm font-medium",
+                    children: "TYPE",
+                  }),
+                  c.jsxs("div", {
+                    className:
+                      "flex flex-col gap-2 text-sm font-light text-gray-700",
+                    children: [
+                      c.jsxs("p", {
+                        className: "flex gap-2",
+                        children: [
+                          c.jsx("input", {
+                            className: "w-3",
+                            type: "checkbox",
+                            value: "HairOil",
+                            onChange: g,
+                          }),
+                          " HairOil",
+                        ],
+                      }),
+                      c.jsxs("p", {
+                        className: "flex gap-2",
+                        children: [
+                          c.jsx("input", {
+                            className: "w-3",
+                            type: "checkbox",
+                            value: "Shampoo",
+                            onChange: g,
+                          }),
+                          " Shampoo",
+                        ],
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+            ],
+          }),
+          c.jsxs("div", {
+            className: "flex-1",
+            children: [
+              c.jsxs("div", {
+                className: "flex justify-between text-base sm:text-2xl mb-4",
+                children: [
+                  c.jsx(st, { text1: "ALL", text2: "COLLECTIONS" }),
+                  c.jsxs("select", {
+                    onChange: (p) => y(p.target.value),
+                    className: "border-2 border-gray-300 text-sm px-2",
+                    children: [
+                      c.jsx("option", {
+                        value: "relavent",
+                        children: "Sort by: Relavent",
+                      }),
+                      c.jsx("option", {
+                        value: "low-high",
+                        children: "Sort by: Low to High",
+                      }),
+                      c.jsx("option", {
+                        value: "high-low",
+                        children: "Sort by: High to Low",
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+              c.jsx("div", {
+                className:
+                  "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gap-y-6",
+                children: o.map((p, d) =>
+                  c.jsx(
+                    ya,
+                    { name: p.name, id: p._id, price: p.price, image: p.image },
+                    d,
+                  ),
+                ),
+              }),
+            ],
+          }),
+        ],
+      })
+    );
+  },
+  r0 = () =>
+    c.jsxs("div", {
+      children: [
+        c.jsx("div", {
+          className: "text-2xl text-center pt-8 border-t",
+          children: c.jsx(st, { text1: "ABOUT", text2: "US" }),
+        }),
+        c.jsxs("div", {
+          className: "my-10 flex flex-col md:flex-row gap-16",
+          children: [
+            c.jsx("img", {
+              className: "w-1/2 md:max-w-[400px]",
+              src: Ae.HairOil_photo1,
+              alt: "",
+            }),
+            c.jsxs("div", {
+              className:
+                "flex flex-col justify-center gap-6 md:w-2/4 text-gray-600 text-[20px]",
+              children: [
+                c.jsx("p", {
+                  children:
+                    "Nandi was born out of a passion for natural care and a desire to provide effective hair solutions using traditional ingredients. Our journey began with a simple idea: to create a hair oil that truly nourishes, strengthens, and revitalizes hair from root to tip.",
+                }),
+                c.jsx("p", {
+                  children:
+                    "Since our inception, we have worked tirelessly to craft a powerful blend of herbs and oils that promote healthy hair growth and scalp care. Each ingredient is carefully selected to ensure quality, purity, and visible results.",
+                }),
+                c.jsx("b", {
+                  className: "text-gray-800",
+                  children: "Our Mission",
+                }),
+                c.jsx("p", {
+                  children:
+                    "Our mission at Nandi is to help people achieve strong, healthy, and beautiful hair naturally. We are committed to delivering safe, effective, and trustworthy products that bring confidence and satisfaction to our customers.",
+                }),
+              ],
+            }),
+          ],
+        }),
+        c.jsx("div", {
+          className: "text-xl py-4",
+          children: c.jsx(st, { text1: "OUR ", text2: "PRODUCT BENEFITS" }),
+        }),
+        c.jsxs("div", {
+          className:
+            "flex flex-col md:flex-row text-sm mb-20 gap-6 items-start",
+          children: [
+            c.jsxs("div", {
+              className:
+                "border px-10 md:px-16 py-8 flex flex-col gap-5 w-full md:w-1/3 text-[19px]",
+              children: [
+                c.jsx("b", {
+                  className: "text-[#D81B60]",
+                  children: "Product Benefits :",
+                }),
+                c.jsxs("ol", {
+                  className:
+                    "text-gray-600 flex flex-col gap-1 list-decimal pl-5",
+                  children: [
+                    c.jsx("li", { children: "Helps reduce hair fall" }),
+                    c.jsx("li", { children: "Promotes healthy hair growth" }),
+                    c.jsx("li", { children: "Helps remove dandruff" }),
+                    c.jsx("li", {
+                      children: "Repairs frizzy and damaged hair",
+                    }),
+                    c.jsx("li", { children: "Relieves headache and stress" }),
+                    c.jsx("li", { children: "Makes hair silky and shiny" }),
+                  ],
+                }),
+              ],
+            }),
+            c.jsxs("div", {
+              className:
+                "border px-10 md:px-16 py-8 flex flex-col gap-5 w-full md:w-1/3 text-[19px]",
+              children: [
+                c.jsx("b", {
+                  className: "text-[#D81B60]",
+                  children: "Ingredients :",
+                }),
+                c.jsxs("ol", {
+                  className: "text-gray-600 flex flex-col gap-1 list-disc pl-5",
+                  children: [
+                    c.jsx("li", { children: "Fenugreek" }),
+                    c.jsx("li", { children: "Bhringraj" }),
+                    c.jsx("li", { children: "Amla" }),
+                    c.jsx("li", { children: "Hibiscus" }),
+                    c.jsx("li", { children: "Ginger" }),
+                    c.jsx("li", { children: "Rosemary" }),
+                    c.jsx("li", { children: "Flaxseeds" }),
+                    c.jsx("li", { children: "Kalonji" }),
+                    c.jsx("li", { children: "Curry Leaves" }),
+                    c.jsx("li", { children: "Vitamin E" }),
+                    c.jsx("li", { children: "Neem" }),
+                    c.jsx("li", { children: "Coconut Oil" }),
+                    c.jsx("li", { children: "Castor Oil" }),
+                    c.jsx("li", { children: "Tulasi" }),
+                    c.jsx("li", { children: "Moringa Leaves" }),
+                  ],
+                }),
+              ],
+            }),
+            c.jsxs("div", {
+              className:
+                "border px-10 md:px-16 py-8 flex flex-col gap-5 w-full md:w-1/3 text-[19px]",
+              children: [
+                c.jsx("b", {
+                  className: "text-[#D81B60]",
+                  children: "How to Apply :",
+                }),
+                c.jsxs("ul", {
+                  className:
+                    "text-gray-600 flex flex-col gap-1 list-decimal pl-5",
+                  children: [
+                    c.jsx("li", {
+                      children:
+                        "Wash your hair with Nandi Hair Growth Shampoo and allow it to dry completely.",
+                    }),
+                    c.jsx("li", {
+                      children:
+                        "Take a small amount of Nandi Hair Oil and apply it directly to the scalp.",
+                    }),
+                    c.jsx("li", {
+                      children:
+                        "Massage gently for 5 minutes to improve blood circulation.",
+                    }),
+                    c.jsx("li", {
+                      children:
+                        "Leave the oil on your hair for up to 24 hours.",
+                    }),
+                    c.jsx("li", {
+                      children:
+                        "Wash again and repeat 2–3 times a week for best results.",
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
+      ],
+    }),
+  l0 = () =>
+    c.jsxs("div", {
+      children: [
+        c.jsx("div", {
+          className: "text-center text-2xl pt-10 border-t",
+          children: c.jsx(st, { text1: "CONTACT", text2: "US" }),
+        }),
+        c.jsx("div", {
+          className:
+            "my-10 flex flex-col justify-center md:flex-row gap-10 mb-28",
+          children: c.jsxs("div", {
+            className: "flex flex-col justify-center items-start gap-6",
+            children: [
+              c.jsx("p", {
+                className: "font-semibold text-[19px] text-gray-600",
+                children: "Our Store Location : ",
+              }),
+              c.jsxs("p", {
+                className: " text-gray-500 text-[19px]",
+                children: [
+                  "Nandi Enterprises",
+                  c.jsx("br", {}),
+                  " D.No.4-2-70/A, D.B Colony, Hindupur ",
+                  c.jsx("br", {}),
+                  " Sathya Sai(D), Andhra Pradesh - 515201",
+                ],
+              }),
+              c.jsxs("p", {
+                className: " text-gray-500 text-[19px]",
+                children: [
+                  "Phone Number : 7207085598  ",
+                  c.jsx("br", {}),
+                  " Email: Nandihairoilsra@gmail.com",
+                ],
+              }),
+            ],
+          }),
+        }),
+      ],
+    }),
+  o0 = ({ category: e, subCategory: t }) => {
+    const { products: n } = S.useContext(Pe),
+      [r, l] = S.useState([]);
+    return (
+      S.useEffect(() => {
+        if (n.length > 0) {
+          let o = n.slice();
+          ((o = o.filter((s) => e === s.category)),
+            (o = o.filter((s) => t === s.subCategory)),
+            l(o.slice(0, 5)));
+        }
+      }, [n]),
+      c.jsxs("div", {
+        className: "my-24",
+        children: [
+          c.jsx("div", {
+            className: " text-center text-3xl py-2",
+            children: c.jsx(st, { text1: "RELATED", text2: "PRODUCTS" }),
+          }),
+          c.jsx("div", {
+            className:
+              "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6",
+            children: r.map((o, s) =>
+              c.jsx(
+                ya,
+                { id: o._id, name: o.name, price: o.price, image: o.image },
+                s,
+              ),
+            ),
+          }),
+        ],
+      })
+    );
+  },
+  s0 = () => {
+    const { productId: e } = ug(),
+      {
+        products: t,
+        currency: n,
+        addToCart: r,
+        isInCart: l,
+        goToCart: o,
+      } = S.useContext(Pe),
+      [s, i] = S.useState(null),
+      [a, u] = S.useState("");
+    return (
+      S.useEffect(() => {
+        const f = t.find((m) => m._id === e);
+        f && (i(f), u(f.image[0]));
+      }, [e, t]),
+      s
+        ? c.jsxs("div", {
+            className:
+              "border-t-2 pt-10 transition-opacity ease-in duration-500 opacity-100",
+            children: [
+              c.jsxs("div", {
+                className: "flex gap-12 flex-col sm:flex-row",
+                children: [
+                  c.jsxs("div", {
+                    className: "flex-1 flex flex-col-reverse gap-3 sm:flex-row",
+                    children: [
+                      c.jsx("div", {
+                        className:
+                          "flex sm:flex-col overflow-x-auto sm:overflow-y-scroll sm:w-[18.7%] w-full",
+                        children: s.image.map((f, m) =>
+                          c.jsx(
+                            "img",
+                            {
+                              src: f,
+                              onClick: () => u(f),
+                              className:
+                                "w-[24%] sm:w-full sm:mb-3 cursor-pointer",
+                              alt: "",
+                            },
+                            m,
+                          ),
+                        ),
+                      }),
+                      c.jsx("div", {
+                        className: "w-full sm:w-[80%]",
+                        children: c.jsx("img", {
+                          className: "w-full h-auto",
+                          src: a,
+                          alt: "",
+                        }),
+                      }),
+                    ],
+                  }),
+                  c.jsxs("div", {
+                    className: "flex-1",
+                    children: [
+                      c.jsx("h1", {
+                        className: "font-medium text-2xl mt-2",
+                        children: s.name,
+                      }),
+                      c.jsxs("div", {
+                        className: "flex items-center gap-1 mt-2",
+                        children: [
+                          [...Array(4)].map((f, m) =>
+                            c.jsx(
+                              "img",
+                              { src: Ae.star_icon, className: "w-3" },
+                              m,
+                            ),
+                          ),
+                          c.jsx("img", {
+                            src: Ae.star_dull_icon,
+                            className: "w-3",
+                          }),
+                          c.jsx("p", { className: "pl-2", children: "(122)" }),
+                        ],
+                      }),
+                      c.jsxs("p", {
+                        className: "mt-5 text-3xl font-medium",
+                        children: [n, s.price],
+                      }),
+                      c.jsx("p", {
+                        className: "mt-5 text-gray-500 md:w-4/5",
+                        children: s.description,
+                      }),
+                      l(s._id)
+                        ? c.jsx("button", {
+                            onClick: o,
+                            className:
+                              "bg-black text-white px-8 py-3 text-sm mt-6 ",
+                            children: "GO TO CART",
+                          })
+                        : c.jsx("button", {
+                            onClick: () => r(s._id),
+                            className:
+                              "bg-black text-white px-8 py-3 text-sm mt-6 ",
+                            children: "ADD TO CART",
+                          }),
+                      c.jsx("hr", { className: "mt-8 sm:w-4/5" }),
+                      c.jsxs("div", {
+                        className:
+                          "text-sm text-gray-500 mt-5 flex flex-col gap-1",
+                        children: [
+                          c.jsx("p", {
+                            children:
+                              "100% original product made with natural ingredients.",
+                          }),
+                          c.jsx("p", {
+                            children:
+                              "Easy return or replacement within 2 days if damaged or expired upon delivery.",
+                          }),
+                        ],
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+              c.jsx(o0, { category: s.category, subCategory: s.subCategory }),
+            ],
+          })
+        : c.jsx("div", { className: "opacity-0" })
+    );
+  },
+  lp = () => {
+    const { currency: e, delivery_fee: t, getCartAmount: n } = S.useContext(Pe);
+    return c.jsxs("div", {
+      className: "w-full",
+      children: [
+        c.jsx("div", {
+          className: "text-2xl",
+          children: c.jsx(st, { text1: "CART", text2: "TOTALS" }),
+        }),
+        c.jsxs("div", {
+          className: "flex flex-col gap-2 mt-2 text-sm",
+          children: [
+            c.jsxs("div", {
+              className: "flex justify-between",
+              children: [
+                c.jsx("p", { children: "Subtotal" }),
+                c.jsxs("p", { children: [e, " ", n(), ".00"] }),
+              ],
+            }),
+            c.jsx("hr", {}),
+            c.jsxs("div", {
+              className: "flex justify-between",
+              children: [
+                c.jsx("p", { children: "Shipping Fee" }),
+                c.jsxs("p", { children: [e, " ", t, ".00"] }),
+              ],
+            }),
+            c.jsx("hr", {}),
+            c.jsxs("div", {
+              className: "flex justify-between",
+              children: [
+                c.jsx("b", { children: "Total" }),
+                c.jsxs("b", {
+                  children: [e, " ", n() === 0 ? 0 : n() + t, ".00"],
+                }),
+              ],
+            }),
+          ],
+        }),
+      ],
+    });
+  },
+  i0 = () => {
+    const {
+        products: e,
+        currency: t,
+        cartItems: n,
+        updateQuantity: r,
+        navigate: l,
+      } = S.useContext(Pe),
+      [o, s] = S.useState([]);
+    return (
+      S.useEffect(() => {
+        if (e.length > 0) {
+          const i = [];
+          for (const a in n) n[a] > 0 && i.push({ _id: a, quantity: n[a] });
+          s(i);
+        }
+      }, [n, e]),
+      c.jsxs("div", {
+        className: "border-t pt-14",
+        children: [
+          c.jsx("div", {
+            className: "text-2xl mb-3",
+            children: c.jsx(st, { text1: "YOUR", text2: "CART" }),
+          }),
+          c.jsx("div", {
+            children: o.map((i, a) => {
+              const u = e.find((f) => f._id === i._id);
+              return u
+                ? c.jsxs(
+                    "div",
+                    {
+                      className:
+                        "py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4",
+                      children: [
+                        c.jsxs("div", {
+                          className: "flex items-start gap-6",
+                          children: [
+                            c.jsx("img", {
+                              className: "w-16 sm:w-20",
+                              src: u.image[0],
+                              alt: "",
+                            }),
+                            c.jsxs("div", {
+                              children: [
+                                c.jsx("p", {
+                                  className: "text-xs sm:text-lg font-medium",
+                                  children: u.name,
+                                }),
+                                c.jsx("div", {
+                                  className: "flex items-center gap-5 mt-2",
+                                  children: c.jsxs("p", {
+                                    children: [t, u.price],
+                                  }),
+                                }),
+                              ],
+                            }),
+                          ],
+                        }),
+                        c.jsx("input", {
+                          onChange: (f) => r(i._id, Number(f.target.value)),
+                          className:
+                            "border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1",
+                          type: "number",
+                          min: 1,
+                          value: i.quantity,
+                        }),
+                        c.jsx("img", {
+                          onClick: () => r(i._id, 0),
+                          className: "w-4 mr-4 sm:w-5 cursor-pointer",
+                          src: Ae.bin_icon,
+                          alt: "",
+                        }),
+                      ],
+                    },
+                    a,
+                  )
+                : null;
+            }),
+          }),
+          c.jsx("div", {
+            className: "flex justify-end my-20",
+            children: c.jsxs("div", {
+              className: "w-full sm:w-[450px]",
+              children: [
+                c.jsx(lp, {}),
+                c.jsx("div", {
+                  className: "w-full text-end",
+                  children: c.jsx("button", {
+                    onClick: () => l("/place-order"),
+                    className: "bg-black text-white text-sm my-8 px-8 py-3",
+                    children: "PROCEED TO CHECKOUT",
+                  }),
+                }),
+              ],
+            }),
+          }),
+        ],
+      })
+    );
+  },
+  a0 = () => {
+    const [e, t] = S.useState("Login"),
+      { token: n, setToken: r, navigate: l, backendUrl: o } = S.useContext(Pe),
+      [s, i] = S.useState(""),
+      [a, u] = S.useState(""),
+      [f, m] = S.useState(""),
+      y = async (E) => {
+        E.preventDefault();
+        try {
+          if (e === "Sign Up") {
+            const g = await V.post(o + "/api/user/register", {
+              name: s,
+              email: f,
+              password: a,
+            });
+            g.data.success
+              ? (r(g.data.token), localStorage.setItem("token", g.data.token))
+              : U.error(g.data.message);
+          } else {
+            const g = await V.post(o + "/api/user/login", {
+              email: f,
+              password: a,
+            });
+            g.data.success
+              ? (r(g.data.token), localStorage.setItem("token", g.data.token))
+              : U.error(g.data.message);
+          }
+        } catch (g) {
+          (console.log(g), U.error(g.message));
+        }
+      };
+    return (
+      S.useEffect(() => {
+        n && l("/");
+      }, [n]),
+      c.jsxs("form", {
+        onSubmit: y,
+        className:
+          "flex flex-col items-center w-[90%] sm:max-w-96 m-auto mt-14 gap-4 text-gray-800",
+        children: [
+          c.jsxs("div", {
+            className: "inline-flex items-center gap-2 mb-2 mt-10",
+            children: [
+              c.jsx("p", { className: "prata-regular text-3xl", children: e }),
+              c.jsx("hr", {
+                className: "border-none h-[1.5px] w-8 bg-gray-800",
+              }),
+            ],
+          }),
+          e === "Login"
+            ? ""
+            : c.jsx("input", {
+                onChange: (E) => i(E.target.value),
+                value: s,
+                type: "text",
+                className: "w-full px-3 py-2 border border-gray-800",
+                placeholder: "Name",
+                required: !0,
+              }),
+          c.jsx("input", {
+            onChange: (E) => m(E.target.value),
+            value: f,
+            type: "email",
+            className: "w-full px-3 py-2 border border-gray-800",
+            placeholder: "Email",
+            required: !0,
+          }),
+          c.jsx("input", {
+            onChange: (E) => u(E.target.value),
+            value: a,
+            type: "password",
+            className: "w-full px-3 py-2 border border-gray-800",
+            placeholder: "Password",
+            required: !0,
+          }),
+          c.jsxs("div", {
+            className: "w-full flex justify-between text-sm mt-[-8px]",
+            children: [
+              c.jsx("p", {
+                className: " cursor-pointer text-[18px]",
+                onClick: () => l("/forgot-password"),
+                children: c.jsx("u", { children: "Forgot your password?" }),
+              }),
+              e === "Login"
+                ? c.jsx("p", {
+                    onClick: () => t("Sign Up"),
+                    className: " cursor-pointer text-[19px]",
+                    children: "Create account",
+                  })
+                : c.jsx("p", {
+                    onClick: () => t("Login"),
+                    className: " cursor-pointer text-[19px]",
+                    children: "Login Here",
+                  }),
+            ],
+          }),
+          c.jsx("button", {
+            className: "bg-black text-white font-light px-8 py-2 mt-4",
+            children: e === "Login" ? "Sign In" : "Sign Up",
+          }),
+        ],
+      })
+    );
+  },
+  u0 = () => {
+    const {
+        navigate: e,
+        backendUrl: t,
+        token: n,
+        cartItems: r,
+        setCartItems: l,
+        getCartAmount: o,
+        delivery_fee: s,
+      } = S.useContext(Pe),
+      [i, a] = S.useState({
+        firstName: "",
+        lastName: "",
+        email: "",
+        street: "",
+        city: "",
+        state: "",
+        zipcode: "",
+        country: "",
+        phone: "",
+      });
+    S.useEffect(() => {
+      n || (U.error("Please login to continue"), e("/login"));
+    }, [n, e]);
+    const u = (y) => {
+        a({ ...i, [y.target.name]: y.target.value });
+      },
+      f = (y) => {
+        if (!window.Razorpay) {
+          U.error("Razorpay SDK not loaded");
+          return;
+        }
+        const E = {
+          key: "rzp_test_RwdFo1xcq2xz6C",
+          amount: y.amount,
+          currency: y.currency,
+          name: "Order Payment",
+          description: "Order Payment",
+          order_id: y.id,
+          handler: async (v) => {
+            try {
+              const { data: x } = await V.post(
+                t + "/api/order/verifyRazorpay",
+                v,
+                { headers: { Authorization: `Bearer ${n}` } },
+              );
+              x.success && (l({}), e("/orders"));
+            } catch {
+              U.error("Payment verification failed");
+            }
+          },
+        };
+        new window.Razorpay(E).open();
+      },
+      m = async (y) => {
+        if ((y.preventDefault(), !n)) {
+          (U.error("Please login again"), e("/login"));
+          return;
+        }
+        try {
+          let E = [];
+          for (const x in r)
+            r[x] > 0 && E.push({ productId: x, quantity: r[x] });
+          if (E.length === 0) {
+            U.error("Your cart is empty");
+            return;
+          }
+          const g = { address: i, items: E, amount: o() + s },
+            v = await V.post(t + "/api/order/razorpay", g, {
+              headers: { Authorization: `Bearer ${n}` },
+            });
+          v.data.success ? f(v.data.order) : U.error(v.data.message);
+        } catch {
+          U.error("Order placement failed");
+        }
+      };
+    return c.jsxs("form", {
+      onSubmit: m,
+      className:
+        "flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-t",
+      children: [
+        c.jsxs("div", {
+          className: "flex flex-col gap-4 w-full sm:max-w-[480px]",
+          children: [
+            c.jsx("div", {
+              className: "text-xl sm:text-2xl my-3",
+              children: c.jsx(st, { text1: "DELIVERY", text2: "INFORMATION" }),
+            }),
+            c.jsxs("div", {
+              className: "flex gap-3",
+              children: [
+                c.jsx("input", {
+                  required: !0,
+                  name: "firstName",
+                  onChange: u,
+                  className: "border rounded py-1.5 px-3.5 w-full",
+                  placeholder: "First name",
+                }),
+                c.jsx("input", {
+                  required: !0,
+                  name: "lastName",
+                  onChange: u,
+                  className: "border rounded py-1.5 px-3.5 w-full",
+                  placeholder: "Last name",
+                }),
+              ],
+            }),
+            c.jsx("input", {
+              required: !0,
+              name: "email",
+              onChange: u,
+              className: "border rounded py-1.5 px-3.5 w-full",
+              placeholder: "Email address",
+            }),
+            c.jsx("input", {
+              required: !0,
+              name: "street",
+              onChange: u,
+              className: "border rounded py-1.5 px-3.5 w-full",
+              placeholder: "Street",
+            }),
+            c.jsxs("div", {
+              className: "flex gap-3",
+              children: [
+                c.jsx("input", {
+                  required: !0,
+                  name: "city",
+                  onChange: u,
+                  className: "border rounded py-1.5 px-3.5 w-full",
+                  placeholder: "City",
+                }),
+                c.jsx("input", {
+                  name: "state",
+                  onChange: u,
+                  className: "border rounded py-1.5 px-3.5 w-full",
+                  placeholder: "State",
+                }),
+              ],
+            }),
+            c.jsxs("div", {
+              className: "flex gap-3",
+              children: [
+                c.jsx("input", {
+                  required: !0,
+                  name: "zipcode",
+                  onChange: u,
+                  className: "border rounded py-1.5 px-3.5 w-full",
+                  placeholder: "pincode",
+                }),
+                c.jsx("input", {
+                  required: !0,
+                  name: "country",
+                  onChange: u,
+                  className: "border rounded py-1.5 px-3.5 w-full",
+                  placeholder: "Country",
+                }),
+              ],
+            }),
+            c.jsx("input", {
+              required: !0,
+              name: "phone",
+              onChange: u,
+              className: "border rounded py-1.5 px-3.5 w-full",
+              placeholder: "Phone",
+            }),
+          ],
+        }),
+        c.jsxs("div", {
+          className: "mt-8",
+          children: [
+            c.jsx("div", {
+              className: "mt-8 min-w-80",
+              children: c.jsx(lp, {}),
+            }),
+            c.jsxs("div", {
+              className: "mt-12",
+              children: [
+                c.jsx(st, { text1: "PAYMENT", text2: "METHOD" }),
+                c.jsxs("div", {
+                  className: "flex items-center gap-3 border p-3 mt-4",
+                  children: [
+                    c.jsx("img", {
+                      className: "h-6",
+                      src: Ae.razorpay_logo,
+                      alt: "Razorpay",
+                    }),
+                    c.jsx("p", {
+                      className: "text-sm font-medium",
+                      children: "Secure Razorpay Payment",
+                    }),
+                  ],
+                }),
+                c.jsx("div", {
+                  className: "w-full text-end mt-8",
+                  children: c.jsx("button", {
+                    type: "submit",
+                    className: "bg-black text-white px-16 py-3 text-sm",
+                    children: "PLACE ORDER",
+                  }),
+                }),
+              ],
+            }),
+          ],
+        }),
+      ],
+    });
+  },
+  c0 = () => {
+    const { backendUrl: e, token: t, currency: n } = S.useContext(Pe),
+      [r, l] = S.useState([]),
+      [o, s] = S.useState(!1),
+      i = async () => {
+        try {
+          if (!t) return;
+          s(!0);
+          const a = await V.post(
+            `${e}/api/order/userorders`,
+            {},
+            { headers: { Authorization: `Bearer ${t}` } },
+          );
+          if (a.data.success) {
+            let u = [];
+            (a.data.orders.forEach((f) => {
+              f.items.forEach((m) => {
+                u.push({
+                  ...m,
+                  status: f.status,
+                  payment: f.payment,
+                  paymentMethod: f.paymentMethod,
+                  createdAt: f.createdAt,
+                });
+              });
+            }),
+              l(u.reverse()));
+          } else l([]);
+        } catch (a) {
+          (console.error("Error loading orders:", a), l([]));
+        } finally {
+          s(!1);
+        }
+      };
+    return (
+      S.useEffect(() => {
+        i();
+      }, [t]),
+      c.jsxs("div", {
+        className: "border-t pt-16",
+        children: [
+          c.jsx("div", {
+            className: "text-2xl",
+            children: c.jsx(st, { text1: "MY", text2: "ORDERS" }),
+          }),
+          o &&
+            c.jsx("p", {
+              className: "text-center text-gray-500 mt-6",
+              children: "Loading orders...",
+            }),
+          !o &&
+            r.length === 0 &&
+            c.jsx("p", {
+              className: "text-center text-gray-500 mt-6",
+              children: "You have no orders yet.",
+            }),
+          c.jsx("div", {
+            children: r.map((a, u) =>
+              c.jsxs(
+                "div",
+                {
+                  className:
+                    "py-4 border-t border-b text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4",
+                  children: [
+                    c.jsxs("div", {
+                      className: "flex items-start gap-6 text-sm",
+                      children: [
+                        a.image &&
+                          c.jsx("img", {
+                            className: "w-16 sm:w-20",
+                            src: a.image[0],
+                            alt: a.name,
+                          }),
+                        c.jsxs("div", {
+                          children: [
+                            c.jsx("p", {
+                              className: "sm:text-base font-medium",
+                              children: a.name,
+                            }),
+                            c.jsxs("div", {
+                              className:
+                                "flex items-center gap-3 mt-1 text-base text-gray-700",
+                              children: [
+                                c.jsxs("p", { children: [n, a.price] }),
+                                c.jsxs("p", {
+                                  children: ["Quantity: ", a.quantity],
+                                }),
+                              ],
+                            }),
+                            c.jsxs("p", {
+                              className: "mt-1",
+                              children: [
+                                "Date:",
+                                " ",
+                                c.jsx("span", {
+                                  className: "text-gray-400",
+                                  children: new Date(
+                                    a.createdAt,
+                                  ).toLocaleDateString("en-IN"),
+                                }),
+                              ],
+                            }),
+                            c.jsxs("p", {
+                              className: "mt-1",
+                              children: [
+                                "Payment:",
+                                " ",
+                                c.jsx("span", {
+                                  className: "text-gray-400",
+                                  children: a.paymentMethod,
+                                }),
+                              ],
+                            }),
+                          ],
+                        }),
+                      ],
+                    }),
+                    c.jsxs("div", {
+                      className: "md:w-1/2 flex justify-between",
+                      children: [
+                        c.jsxs("div", {
+                          className: "flex items-center gap-2",
+                          children: [
+                            c.jsx("p", {
+                              className:
+                                "min-w-2 h-2 rounded-full bg-green-500",
+                            }),
+                            c.jsx("p", {
+                              className: "text-sm md:text-base",
+                              children: a.status,
+                            }),
+                          ],
+                        }),
+                        c.jsx("button", {
+                          onClick: i,
+                          className:
+                            "border px-4 py-2 text-sm font-medium rounded-sm",
+                          children: "Refresh",
+                        }),
+                      ],
+                    }),
+                  ],
+                },
+                u,
+              ),
+            ),
+          }),
+        ],
+      })
+    );
+  },
+  f0 = () => {
+    const [e, t] = S.useState(!1),
+      {
+        setShowSearch: n,
+        getCartCount: r,
+        navigate: l,
+        token: o,
+        setToken: s,
+        setCartItems: i,
+      } = S.useContext(Pe),
+      a = () => {
+        (l("/login"), localStorage.removeItem("token"), s(""), i({}));
+      },
+      u = "flex flex-col text-[#D81B60] items-center gap-1 text-[20px]",
+      f = "w-2/4 border-none h-[1.5px] bg-[#D81B60] hidden";
+    return c.jsxs("div", {
+      className: "flex items-center justify-between py-17 font-medium",
+      children: [
+        c.jsx(lo, {
+          to: "/",
+          children: c.jsx("img", {
+            src: Ae.Nandi_Title_Header,
+            className: "w-40",
+            alt: "",
+          }),
+        }),
+        c.jsxs("ul", {
+          className: "hidden sm:flex gap-5 text-sm text-gray-700",
+          children: [
+            c.jsxs(et, {
+              to: "/",
+              className: u,
+              children: [
+                c.jsx("p", { children: "HOME" }),
+                c.jsx("hr", { className: f }),
+              ],
+            }),
+            c.jsxs(et, {
+              to: "/collection",
+              className: u,
+              children: [
+                c.jsx("p", { children: "COLLECTION" }),
+                c.jsx("hr", { className: f }),
+              ],
+            }),
+            c.jsxs(et, {
+              to: "/about",
+              className: u,
+              children: [
+                c.jsx("p", { children: "ABOUT" }),
+                c.jsx("hr", { className: f }),
+              ],
+            }),
+            c.jsxs(et, {
+              to: "/contact",
+              className: u,
+              children: [
+                c.jsx("p", { children: "CONTACT" }),
+                c.jsx("hr", { className: f }),
+              ],
+            }),
+          ],
+        }),
+        c.jsxs("div", {
+          className: "flex items-center gap-6",
+          children: [
+            c.jsx("img", {
+              onClick: () => {
+                (n(!0), l("/collection"));
+              },
+              src: Ae.search_icon,
+              className: "w-5 cursor-pointer",
+              alt: "",
+            }),
+            c.jsxs("div", {
+              className: "group relative",
+              children: [
+                c.jsx("img", {
+                  onClick: () => (o ? null : l("/login")),
+                  className: "w-5 cursor-pointer",
+                  src: Ae.profile_icon,
+                  alt: "",
+                }),
+                o &&
+                  c.jsx("div", {
+                    className:
+                      "group-hover:block hidden absolute dropdown-menu right-0 pt-4",
+                    children: c.jsxs("div", {
+                      className:
+                        "flex flex-col gap-2 w-36 py-3 px-5  bg-slate-100 text-gray-500 rounded",
+                      children: [
+                        c.jsx("p", {
+                          onClick: () => l("/orders"),
+                          className: "cursor-pointer hover:text-black",
+                          children: "Orders",
+                        }),
+                        c.jsx("p", {
+                          onClick: a,
+                          className: "cursor-pointer hover:text-black",
+                          children: "Logout",
+                        }),
+                      ],
+                    }),
+                  }),
+              ],
+            }),
+            c.jsxs(lo, {
+              to: "/cart",
+              className: "relative",
+              children: [
+                c.jsx("img", {
+                  src: Ae.cart_icon,
+                  className: "w-5 min-w-5",
+                  alt: "",
+                }),
+                c.jsx("p", {
+                  className:
+                    "absolute right-[-5px] bottom-[-5px] w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[8px]",
+                  children: r(),
+                }),
+              ],
+            }),
+            c.jsx("img", {
+              onClick: () => t(!0),
+              src: Ae.menu_icon,
+              className: "w-5 cursor-pointer sm:hidden",
+              alt: "",
+            }),
+          ],
+        }),
+        c.jsx("div", {
+          className: `absolute top-0 right-0 bottom-0 overflow-hidden bg-white transition-all ${e ? "w-full" : "w-0"}`,
+          children: c.jsxs("div", {
+            className: "flex flex-col text-gray-600",
+            children: [
+              c.jsxs("div", {
+                onClick: () => t(!1),
+                className: "flex items-center gap-4 p-3 cursor-pointer",
+                children: [
+                  c.jsx("img", {
+                    className: "h-4 rotate-180",
+                    src: Ae.dropdown_icon,
+                    alt: "",
+                  }),
+                  c.jsx("p", { children: "Back" }),
+                ],
+              }),
+              c.jsx(et, {
+                onClick: () => t(!1),
+                className: "py-2 pl-6 border",
+                to: "/",
+                children: "HOME",
+              }),
+              c.jsx(et, {
+                onClick: () => t(!1),
+                className: "py-2 pl-6 border",
+                to: "/collection",
+                children: "COLLECTION",
+              }),
+              c.jsx(et, {
+                onClick: () => t(!1),
+                className: "py-2 pl-6 border",
+                to: "/about",
+                children: "ABOUT",
+              }),
+              c.jsx(et, {
+                onClick: () => t(!1),
+                className: "py-2 pl-6 border",
+                to: "/contact",
+                children: "CONTACT",
+              }),
+            ],
+          }),
+        }),
+      ],
+    });
+  },
+  d0 = () => {
+    const [e, t] = S.useState(!1);
+    return c.jsxs("div", {
+      children: [
+        c.jsxs("div", {
+          className:
+            "flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10 mt-40 text-sm",
+          children: [
+            c.jsxs("div", {
+              children: [
+                c.jsx("img", {
+                  src: Ae.Footer_Title_image,
+                  className: "mb-5 w-32",
+                  alt: "Footer Title",
+                }),
+                c.jsx("p", {
+                  className: "w-full md:w-2/3 text-gray-600 text-[19px]",
+                  children: "An Oil is Beneficial for All Hair Types",
+                }),
+                c.jsx("p", {
+                  className: "w-full md:w-2/3 text-gray-600 text-[19px]",
+                  children: "Included 16 Natural Herbs",
+                }),
+                c.jsx("p", {
+                  className: "w-full md:w-2/3 text-gray-600 text-[19px]",
+                  children: "Natural Ayurvedic Hair Growth Oil",
+                }),
+              ],
+            }),
+            c.jsxs("div", {
+              children: [
+                c.jsxs("p", {
+                  className:
+                    "text-xl font-medium mb-5 text-[#D81B60] text-[22px]",
+                  children: ["Nandi", " "],
+                }),
+                c.jsxs("ul", {
+                  className: "flex flex-col gap-1 text-gray-600",
+                  children: [
+                    c.jsx("li", {
+                      children: c.jsx(et, {
+                        onClick: () => t(!1),
+                        to: "/",
+                        children: "HOME",
+                      }),
+                    }),
+                    c.jsx("li", {
+                      children: c.jsx(et, {
+                        onClick: () => t(!1),
+                        to: "/about",
+                        children: "ABOUT US",
+                      }),
+                    }),
+                    c.jsx("li", {
+                      children: c.jsx(et, {
+                        onClick: () => t(!1),
+                        to: "/contact",
+                        children: "CONTACT",
+                      }),
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            c.jsxs("div", {
+              children: [
+                c.jsx("p", {
+                  className:
+                    "text-xl font-medium mb-5 text-[#D81B60] text-[20px]",
+                  children: "GET IN TOUCH",
+                }),
+                c.jsxs("ul", {
+                  className: "flex flex-col gap-1 text-gray-600",
+                  children: [
+                    c.jsxs("li", {
+                      children: [
+                        " ",
+                        "Chat with us :   ",
+                        c.jsx("a", {
+                          href: "https://wa.me/917207085598?text=Welcome%20to%20Nandi%20Hair%20Oil!%20How%20can%20I%20help%20you%3F",
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                          className: "hover:underline",
+                          children: "+91 7207085598",
+                        }),
+                      ],
+                    }),
+                    c.jsxs("li", {
+                      children: [
+                        " ",
+                        "Email :   ",
+                        c.jsx("a", {
+                          href: "mailto:Nandihairoilsra@gmail.com?subject=Inquiry%20from%20Nandi%20Website&body=Hello%20Nandi%20Team,%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20your%20products.%0D%0A%0D%0AThank%20you.",
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                          className: "hover:underline",
+                          children: "Nandihairoilsra@gmail.com",
+                        }),
+                      ],
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
+        c.jsxs("div", {
+          children: [
+            c.jsx("hr", {}),
+            c.jsxs("p", {
+              className: "py-5 text-lg text-center text-[20px]",
+              children: [
+                "Copyright 2026@",
+                c.jsx("b", {
+                  className: "text-[#D81B60]",
+                  children: " Nandi HAIR OIL",
+                }),
+                " - All Right Reserved.",
+              ],
+            }),
+          ],
+        }),
+      ],
+    });
+  },
+  p0 = () => {
+    const {
+        search: e,
+        setSearch: t,
+        showSearch: n,
+        setShowSearch: r,
+      } = S.useContext(Pe),
+      [l, o] = S.useState(!1),
+      s = hn();
+    return (
+      S.useEffect(() => {
+        s.pathname.includes("collection") ? o(!0) : o(!1);
+      }, [s]),
+      n && l
+        ? c.jsxs("div", {
+            className: "border-t border-b bg-gray-50 text-center",
+            children: [
+              c.jsxs("div", {
+                className:
+                  "inline-flex items-center justify-center border border-gray-400 px-5 py-2 my-5 mx-3 rounded-full w-3/4 sm:w-1/2",
+                children: [
+                  c.jsx("input", {
+                    value: e,
+                    onChange: (i) => t(i.target.value),
+                    className: "flex-1 outline-none bg-inherit text-sm",
+                    type: "text",
+                    placeholder: "Search",
+                  }),
+                  c.jsx("img", {
+                    className: "w-4",
+                    src: Ae.search_icon,
+                    alt: "",
+                  }),
+                ],
+              }),
+              c.jsx("img", {
+                onClick: () => r(!1),
+                className: "inline w-3 cursor-pointer",
+                src: Ae.cross_icon,
+                alt: "",
+              }),
+            ],
+          })
+        : null
+    );
+  },
+  m0 = () => {
+    const {
+        navigate: e,
+        token: t,
+        setCartItems: n,
+        backendUrl: r,
+      } = S.useContext(Pe),
+      [l] = Fg(),
+      o = l.get("success"),
+      s = l.get("orderId"),
+      i = async () => {
+        try {
+          if (!t) return null;
+          (
+            await V.post(
+              r + "/api/order/verifyStripe",
+              { success: o, orderId: s },
+              { headers: { token: t } },
+            )
+          ).data.success
+            ? (n({}), e("/orders"))
+            : e("/cart");
+        } catch (a) {
+          (console.log(a), U.error(a.message));
+        }
+      };
+    return (
+      S.useEffect(() => {
+        i();
+      }, [t]),
+      c.jsx("div", {})
+    );
+  },
+  h0 = () => {
+    const { backendUrl: e, navigate: t } = S.useContext(Pe),
+      [n, r] = S.useState(""),
+      [l, o] = S.useState(""),
+      [s, i] = S.useState(""),
+      a = async (u) => {
+        var f, m;
+        if ((u.preventDefault(), l !== s)) {
+          U.error("Passwords do not match");
+          return;
+        }
+        try {
+          const y = await V.post(e + "/api/user/forgot-password", {
+            email: n,
+            password: l,
+            confirmPassword: s,
+          });
+          y.data.success
+            ? (U.success("Password updated successfully"), t("/login"))
+            : U.error(y.data.message);
+        } catch (y) {
+          (console.log(y),
+            U.error(
+              ((m = (f = y.response) == null ? void 0 : f.data) == null
+                ? void 0
+                : m.message) || y.message,
+            ));
+        }
+      };
+    return c.jsxs("form", {
+      onSubmit: a,
+      className:
+        "flex flex-col items-center w-[90%] sm:max-w-96 m-auto mt-14 gap-4 text-gray-800",
+      children: [
+        c.jsxs("div", {
+          className: "inline-flex items-center gap-2 mb-2 mt-10",
+          children: [
+            c.jsx("p", {
+              className: "prata-regular text-3xl",
+              children: "Forgot Password",
+            }),
+            c.jsx("hr", { className: "border-none h-[1.5px] w-8 bg-gray-800" }),
+          ],
+        }),
+        c.jsx("input", {
+          onChange: (u) => r(u.target.value),
+          value: n,
+          type: "email",
+          className: "w-full px-3 py-2 border border-gray-800",
+          placeholder: "Enter your email",
+          required: !0,
+        }),
+        c.jsx("input", {
+          onChange: (u) => o(u.target.value),
+          value: l,
+          type: "password",
+          className: "w-full px-3 py-2 border border-gray-800",
+          placeholder: "Enter new password",
+          required: !0,
+        }),
+        c.jsx("input", {
+          onChange: (u) => i(u.target.value),
+          value: s,
+          type: "password",
+          className: "w-full px-3 py-2 border border-gray-800",
+          placeholder: "Confirm new password",
+          required: !0,
+        }),
+        c.jsx("div", {
+          className: "w-full flex justify-between text-sm mt-[-8px]",
+          children: c.jsx("p", {
+            className: " cursor-pointer text-[19px]",
+            onClick: () => t("/login"),
+            children: "Login",
+          }),
+        }),
+        c.jsx("button", {
+          className: "bg-black text-white font-light px-8 py-2 mt-4",
+          children: "Reset Password",
+        }),
+      ],
+    });
+  },
+  g0 = () =>
+    c.jsxs("div", {
+      className: "px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]",
+      children: [
+        c.jsx(qg, {}),
+        c.jsx(f0, {}),
+        c.jsx(p0, {}),
+        c.jsxs(Ng, {
+          children: [
+            c.jsx(Qe, { path: "/", element: c.jsx(Vv, {}) }),
+            c.jsx(Qe, { path: "/collection", element: c.jsx(n0, {}) }),
+            c.jsx(Qe, { path: "/about", element: c.jsx(r0, {}) }),
+            c.jsx(Qe, { path: "/contact", element: c.jsx(l0, {}) }),
+            c.jsx(Qe, { path: "/product/:productId", element: c.jsx(s0, {}) }),
+            c.jsx(Qe, { path: "/cart", element: c.jsx(i0, {}) }),
+            c.jsx(Qe, { path: "/login", element: c.jsx(a0, {}) }),
+            c.jsx(Qe, { path: "/place-order", element: c.jsx(u0, {}) }),
+            c.jsx(Qe, { path: "/orders", element: c.jsx(c0, {}) }),
+            c.jsx(Qe, { path: "/verify", element: c.jsx(m0, {}) }),
+            c.jsx(Qe, { path: "/forgot-password", element: c.jsx(h0, {}) }),
+          ],
+        }),
+        c.jsx(d0, {}),
+      ],
+    });
+ps.createRoot(document.getElementById("root")).render(
+  c.jsx(Ig, { children: c.jsx(Tv, { children: c.jsx(g0, {}) }) }),
+);

@@ -29,7 +29,7 @@ const Navbar = () => {
       {
         <Link to="/">
           <h1 className="text-3xl md:text-4xl py-5 font-extrabold tracking-wide overflow-hidden whitespace-nowrap text-[#D81B60] animate-[typing_3s_steps(20,end),blink_0.6s_infinite]">
-            AROHI HAIR OIL
+            Nandi HAIR OIL
           </h1>
         </Link>
       }

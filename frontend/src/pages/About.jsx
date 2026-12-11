@@ -17,7 +17,7 @@ const About = () => {
         />
         <div className="flex flex-col justify-center gap-6 md:w-2/4 text-gray-600 text-[20px]">
           <p>
-            Arohi was born out of a passion for natural care and a desire to
+            Nandi was born out of a passion for natural care and a desire to
             provide effective hair solutions using traditional ingredients. Our
             journey began with a simple idea: to create a hair oil that truly
             nourishes, strengthens, and revitalizes hair from root to tip.
@@ -30,7 +30,7 @@ const About = () => {
           </p>
           <b className="text-gray-800">Our Mission</b>
           <p>
-            Our mission at Arohi is to help people achieve strong, healthy, and
+            Our mission at Nandi is to help people achieve strong, healthy, and
             beautiful hair naturally. We are committed to delivering safe,
             effective, and trustworthy products that bring confidence and
             satisfaction to our customers.
@@ -82,11 +82,11 @@ const About = () => {
           <b className="text-[#D81B60]">How to Apply :</b>
           <ul className="text-gray-600 flex flex-col gap-1 list-decimal pl-5">
             <li>
-              Wash your hair with Arohi Hair Growth Shampoo and allow it to dry
+              Wash your hair with Nandi Hair Growth Shampoo and allow it to dry
               completely.
             </li>
             <li>
-              Take a small amount of Arohi Hair Oil and apply it directly to the
+              Take a small amount of Nandi Hair Oil and apply it directly to the
               scalp.
             </li>
             <li>Massage gently for 5 minutes to improve blood circulation.</li>

@@ -3,12 +3,10 @@ import React from "react";
 const PrivacyPolicy = () => {
   return (
     <div className="py-10 max-w-4xl mx-auto text-gray-700">
-      <h1 className="text-2xl font-bold mb-6 text-[#D81B60]">
-        Privacy Policy
-      </h1>
+      <h1 className="text-2xl font-bold mb-6 text-[#D81B60]">Privacy Policy</h1>
 
       <p className="mb-4 text-lg">
-        At <strong>Arohi Hair Oil</strong>, we value your privacy and are
+        At <strong>Nandi Hair Oil</strong>, we value your privacy and are
         committed to protecting your personal information.
       </p>
 
@@ -38,7 +36,7 @@ const PrivacyPolicy = () => {
 
       <p className="mt-6 text-lg">
         If you have any questions regarding our privacy practices, please
-        contact us at <strong>arohihairoilsra@gmail.com</strong>.
+        contact us at <strong>Nandihairoilsra@gmail.com</strong>.
       </p>
     </div>
   );

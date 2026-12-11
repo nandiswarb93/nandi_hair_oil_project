@@ -30,7 +30,7 @@ const Footer = () => {
             REGISTERED ADDRESS
           </p>
           <p className="text-gray-600 leading-relaxed">
-            Arohi Hair Oil
+            Nandi Hair Oil
             <br />
             D.No. 4-2-70/A, D.B Colony,
             <br />
@@ -45,7 +45,7 @@ const Footer = () => {
         {/* 3️⃣ Policies Column */}
         <div>
           <p className="text-xl font-medium mb-5 text-[#D81B60] text-[20px]">
-            AROHI
+            Nandi
           </p>
           <ul className="flex flex-col gap-1 text-gray-600">
             <li>
@@ -92,10 +92,10 @@ const Footer = () => {
             <li>
               Email:&nbsp;
               <a
-                href="mailto:arohihairoilsra@gmail.com"
+                href="mailto:Nandihairoilsra@gmail.com"
                 className="hover:underline"
               >
-                arohihairoilsra@gmail.com
+                Nandihairoilsra@gmail.com
               </a>
             </li>
           </ul>
@@ -104,7 +104,7 @@ const Footer = () => {
 
       <hr />
       <p className="py-5 text-lg text-center text-[20px]">
-        © 2025 <b className="text-[#D81B60]">AROHI HAIR OIL</b>. All Rights
+        © 2025 <b className="text-[#D81B60]">Nandi HAIR OIL</b>. All Rights
         Reserved.
       </p>
     </div>

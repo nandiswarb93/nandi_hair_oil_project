@@ -8,7 +8,7 @@ const TermsAndConditions = () => {
       </h1>
 
       <p className="mb-4 text-lg">
-        By accessing and using the <strong>Arohi Hair Oil</strong> website, you
+        By accessing and using the <strong>Nandi Hair Oil</strong> website, you
         agree to comply with the following terms and conditions.
       </p>
 
